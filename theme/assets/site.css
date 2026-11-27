@@ -62,6 +62,7 @@
 .rows--logo > li > .rows__name { grid-column: 2; }
 .rows--logo > li > p { grid-column: 2; }
 .rows--logo > li > .rows__value { grid-column: 3; grid-row: 1 / span 2; align-self: center; }
+.rows--logo .rows__more { margin-left: var(--s-2); white-space: nowrap; }
 .rows__name a { color: inherit; text-decoration: none; }
 .rows__name a:hover { color: var(--action); }
 .rows .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-small); }
@@ -75,6 +76,7 @@
 .split-photo { margin: 0; border-radius: var(--r-lg); overflow: hidden; height: min(600px, var(--ly-fit, 600px)); }
 .split-photo > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); }
 @media (max-width: 1023px) { .split-photo { height: auto; aspect-ratio: 4 / 3; margin-top: var(--s-7); } }
+@media (max-width: 639px) { .split-photo { aspect-ratio: 16 / 10; } }
 
 /* listas longas (publicações): linhas mais baixas para caber numa tela */
 .rows--compact > li { padding-block: var(--s-3); }
@@ -176,6 +178,23 @@ main > .section.section--list { height: auto; min-height: 100svh; padding-bottom
 .nav__unb { display: inline-flex; padding-left: var(--s-4); border-left: 1px solid var(--line); }
 .nav__unb img { width: auto; height: 22px; }
 @media (max-width: 639px) { .nav__unb { display: none; } }
+
+/* nav: as cinco palavras, o idioma e o botão não cabem com as palavras centradas na página
+   (em inglês, nem a 1280). Elas ficam no meio do espaço entre a marca e os botões.
+   De 1024 a 1199 nem assim cabe: o logo da UnB sai da barra (continua no rodapé) e o idioma vira EN/PT. */
+.nav__lang-short { display: none; }
+@media (min-width: 1024px) {
+  .nav--centre .nav__bar { grid-template-columns: auto minmax(0, 1fr) auto; }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .nav__link { font-size: 14px; }
+  .nav__actions .btn { padding-inline: var(--s-4); font-size: 14px; }
+}
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .nav--centre .nav__unb { display: none; }
+  .nav__lang-full { display: none; }
+  .nav__lang-short { display: inline; }
+}
 
 /* --------------------------------------------------- pesquisas científicas */
 .search-field { width: min(100%, 410px); }

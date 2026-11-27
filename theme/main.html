@@ -69,7 +69,7 @@
       {% endif %}
     </nav>
     <div class="nav__actions">
-      <a class="nav__link nav__lang" href="{{ translation_url }}" hreflang="{{ 'pt-BR' if en else 'en' }}" lang="{{ 'pt-BR' if en else 'en' }}">{{ 'Português' if en else 'English' }}</a>
+      <a class="nav__link nav__lang" href="{{ translation_url }}" hreflang="{{ 'pt-BR' if en else 'en' }}" lang="{{ 'pt-BR' if en else 'en' }}" aria-label="{{ 'Português' if en else 'English' }}"><span class="nav__lang-full">{{ 'Português' if en else 'English' }}</span><span class="nav__lang-short" aria-hidden="true">{{ 'PT' if en else 'EN' }}</span></a>
       <a class="btn btn--primary" href="{% block nav_action_href %}{{ partner_href }}{% endblock %}">{% block nav_action_label %}{{ partner_label }}{% endblock %}</a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">

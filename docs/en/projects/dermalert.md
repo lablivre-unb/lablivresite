@@ -1,7 +1,7 @@
 ---
 title: "Dermalert"
 image: "assets/img/dermalert-logo.png"
-link: "https://www.dermalert.ai/"
+link: "https://www.dermalert.ai/home.html"
 order: 4
 financing: "FAP-DF"
 lang: en
