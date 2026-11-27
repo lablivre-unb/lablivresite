@@ -1,176 +1,130 @@
-
-
-<!DOCTYPE html>
-<html lang="pt-BR">
-
+<!DOCTYPE html><html lang="pt-BR" data-type="service" data-radius="soft" data-buttons="tonal" data-motion>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Metodologia de Co-desenvolvimento - LabLivre</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Metodologia de Co-desenvolvimento · Lab Livre: laboratório de software livre da UnB</title>
+<meta name="description" content="Métodos colaborativos de desenvolvimento de software envolvendo pesquisadores, estudantes, usuários e parceiros institucionais.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Metodologia de Co-desenvolvimento · Lab Livre: laboratório de software livre da UnB">
+<meta property="og:description" content="Métodos colaborativos de desenvolvimento de software envolvendo pesquisadores, estudantes, usuários e parceiros institucionais.">
+<meta property="og:image" content="https://lablivre.unb.br/assets/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://lablivre.unb.br/treinamentos/co-desenvolvimento/">
+<link rel="alternate" hreflang="en" href="../../en/">
+<link rel="icon" type="image/png" href="../../assets/img/favicon.png">
+<meta name="theme-color" content="#ffffff">
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
 
-    <!-- Language alternates -->
-    <link rel="alternate" hreflang="en" href="/en/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Lexend:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/taste/system.css">
+<link rel="stylesheet" href="../../assets/taste/ui/cards.css">
+<link rel="stylesheet" href="../../assets/taste/motion/motion.css">
+<link rel="stylesheet" href="../../assets/taste/layout/layout.css">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 
-    <!-- Favicon -->
-    <link rel="icon" type="image/png" href="../../assets/img/favicon.png">
 
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <!-- Site CSS -->
-    <link rel="stylesheet" href="../../assets/navbar.css">
-    <link rel="stylesheet" href="../../assets/footer.css">
-    <link rel="stylesheet" href="../../assets/home/home.css">
-    <link rel="stylesheet" href="../../assets/home/hero-carousel.css">
-
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
-
-    <!-- Extra CSS from mkdocs.yml -->
-    
-    <link href="../../assets/navbar.css" rel="stylesheet">
-    
-    <link href="../../assets/footer.css" rel="stylesheet">
-    
-    <link href="../../assets/home/home.css" rel="stylesheet">
-    
-    <link href="../../assets/home/hero-carousel.css" rel="stylesheet">
-    
-    
-    
 </head>
 
 <body>
-    <header class="navbar">
-        <div class="container">
-            <div class="row align-items-center">
-                <div class="col-auto navbar-col-logo">
-                    <div class="navbar-logo">
-                        <a href="../../">
-                            <img src="../../assets/img/lab-livre-white.png" alt="LabLivre Logo">
-                        </a>
-                    </div>
-                </div>
-                <div class="col-auto navbar-col-unb">
-                    <a href="https://www.unb.br/" target="_blank" class="navbar-unb">
-                        <img src="../../assets/img/unb-logo-navbar.png" alt="Universidade de Brasília">
-                    </a>
-                </div>
-                <div class="col navbar-col-menu">
-                    <nav class="navbar-nav">
-                        
-                        <a href="../../" class="nav-link">Home</a>
-                        <a href="../../ResidenciaIA/" class="nav-link nav-link-highlight">Residência em IA</a>
-                        <a href="../../pesquisas/" class="nav-link">Pesquisas Científicas</a>
-                        <a href="../../sobre/" class="nav-link">Sobre</a>
-                        
-                        <a href="/en/" class="nav-link nav-link-lang" lang="en"
-                            title="English version">
-                            EN
-                        </a>
-                    </nav>
-                </div>
-                <button class="hamburger" aria-label="Menu">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
-            </div>
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Pular para o conteúdo</a>
+    <span class="nav__brand">
+      <a class="nav__logo" href="../../"><img class="lab-mark" src="../../assets/img/favicon.png" alt="" width="23" height="32"><span class="lab-name">Lab Livre</span></a>
+      <a class="nav__unb" href="https://www.unb.br/" rel="noopener"><img src="../../assets/img/unb-logo.png" alt="Universidade de Brasília" width="732" height="188"></a>
+    </span>
+    <nav class="nav__links" aria-label="Principal">
+      
+      <div class="nav__item"><a class="nav__link" href="../../#projetos">Projetos</a></div>
+      <div class="nav__item"><a class="nav__link" href="../../#publicacoes">Publicações</a></div>
+      <div class="nav__item"><a class="nav__link" href="../../pesquisas/">Pesquisas</a></div>
+      <div class="nav__item"><a class="nav__link" href="../../ResidenciaIA/">Residência</a></div>
+      <div class="nav__item"><a class="nav__link" href="../../sobre/">Sobre</a></div>
+      
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__link nav__lang" href="../../en/" hreflang="en" lang="en">English</a>
+      <a class="btn btn--primary" href="mailto:caguiar@unb.br?subject=Parceria%20com%20o%20Lab%20Livre">Propor uma parceria</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="section section--article">
+    <div class="wrap"><div class="article"></div></div>
+  </section>
+
+</main>
+
+<footer class="footer closing footer--dark ground-inverse" id="contato" aria-labelledby="close-h">
+  <div class="wrap">
+    
+    <div class="closing__cta close--photo">
+      <div class="section-head--split">
+        <div>
+          <h2 id="close-h">Proponha um projeto ao Lab Livre</h2>
+          <p class="t-lead">Órgãos públicos, empresas e organizações da sociedade civil escrevem para a coordenação, no e-mail caguiar@unb.br.</p>
         </div>
-    </header>
-
-    <!-- Main Content -->
+        <a class="btn btn--primary" href="mailto:caguiar@unb.br?subject=Parceria%20com%20o%20Lab%20Livre">Propor uma parceria<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <div class="close__media"><img src="../../assets/img/historia/historia-2026.jpg" alt="Equipe do Lab Livre reunida na entrada do laboratório, com os braços para cima" width="1600" height="1200" loading="lazy" style="object-position: 50% 45%"></div>
+    </div>
     
-    
-    
-
-    <footer class="footer">
-        <div class="container">
-            <div class="row g-4 mb-4">
-                <div class="col-12">
-                    <div class="footer-logos">
-                        <div class="footer-logo-lab">
-                            <img src="../../assets/img/lab-livre-white.png" alt="Lab Livre">
-                        </div>
-                        <div class="footer-logo-fcte">
-                            <img src="../../assets/img/fcte-logo.png"
-                                alt="FCTE - Faculdade de Ciências e Tecnologias em Engenharia">
-                        </div>
-                        <div class="footer-logo-unb">
-                            <img src="../../assets/img/unb-logo.png" alt="Universidade de Brasília">
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="row g-4 mb-4">
-                <div class="col-lg-6 col-md-6 col-12">
-                    <div class="footer-contact">
-                        
-                        <h5>Coordenadora Lab Livre: Carla Rocha</h5>
-                        <p class="contact-email">Contato: caguiar@unb.br</p>
-                        
-                    </div>
-                </div>
-
-                <div class="col-lg-6 col-md-6 col-12">
-                    <div class="footer-social">
-                        <h5>Acompanhe nossas redes</h5>
-                        <ul class="social-links">
-                            <li>
-                                <a href="https://www.instagram.com/lab.livre/" class="social-link" target="_blank">
-                                    <img src="../../assets/img/instagram.png" alt="Instagram"
-                                        class="social-icon">
-                                    <span>lab.livre</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="https://www.linkedin.com/company/lab-livre/posts/?feedView=all"
-                                    class="social-link" target="_blank">
-                                    <img src="../../assets/img/linkedin.png" alt="LinkedIn"
-                                        class="social-icon">
-                                    <span>Lab-Livre</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="https://github.com/lablivre-unb" class="social-link" target="_blank">
-                                    <img src="../../assets/img/github.png" alt="GitHub" class="social-icon">
-                                    <span>lablivre-unb</span>
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <div class="row">
-                <div class="col-12">
-                    <div class="footer-license">
-                        <div class="cc-icons">
-                            <img src="../../assets/img/cc-by.png" alt="CC BY" class="cc-badge">
-                        </div>
-                        <p class="license-text">
-                            Except where otherwise <a href="#" class="license-link">noted</a>, content on this site is
-                            licensed under a <a href="https://creativecommons.org/licenses/by/4.0/" class="license-link"
-                                target="_blank">Creative Commons Attribution 4.0 International license</a>.
-                        </p>
-                    </div>
-                </div>
-            </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="../../"><img class="lab-mark" src="../../assets/img/favicon.png" alt="" width="29" height="40"><span class="lab-name">Lab Livre</span></a>
+          <p class="t-small muted">Laboratório de Competência em Software Livre da Faculdade de Ciências e Tecnologias em Engenharia (FCTE), Universidade de Brasília, Campus Gama.</p>
         </div>
-    </footer>
+        
+        <div class="span-2 footer__col"><h3>Laboratório</h3><ul>
+          <li><a href="../../sobre/#historia">História</a></li>
+          <li><a href="../../sobre/#equipe">Equipe</a></li>
+          <li><a href="../../sobre/#parceiros">Parceiros</a></li>
+        </ul></div>
+        <div class="span-2 footer__col"><h3>Pesquisa</h3><ul>
+          <li><a href="../../#projetos">Projetos</a></li>
+          <li><a href="../../pesquisas/">Pesquisas científicas</a></li>
+          <li><a href="../../#publicacoes">Publicações</a></li>
+        </ul></div>
+        <div class="span-2 footer__col"><h3>Formação</h3><ul>
+          <li><a href="../../ResidenciaIA/">Residência em IA</a></li>
+          <li><a href="../../#formacao">Programas</a></li>
+          <li><a href="../../#metodo">Como trabalhamos</a></li>
+        </ul></div>
+        
+        <div class="span-2 footer__col"><h3>Redes</h3><ul>
+          <li><a href="https://www.instagram.com/lab.livre/" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.linkedin.com/company/lab-livre/" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://github.com/lablivre-unb" rel="noopener">GitHub</a></li>
+        </ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Lab Livre · Coordenação: Carla Rocha · <a href="mailto:caguiar@unb.br">caguiar@unb.br</a> · Conteúdo sob <a href="https://creativecommons.org/licenses/by/4.0/deed.pt_BR" rel="noopener license">licença CC BY 4.0</a></span>
+        <span class="footer__brands">
+          <img src="../../assets/img/fcte-logo.png" alt="FCTE, Faculdade de Ciências e Tecnologias em Engenharia" width="623" height="85" loading="lazy">
+          <img class="footer__unb" src="../../assets/img/unb-logo.png" alt="Universidade de Brasília" width="732" height="188" loading="lazy">
+        </span>
+      </div>
+    </div>
+  </div>
+</footer>
 
-    <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-    
-    <script src="../../assets/navbar.js"></script>
-    
-    <script src="../../assets/home/home.js"></script>
-    
-    <script src="../../assets/home/hero-carousel.js"></script>
-    
-    <script src="../../search/main.js"></script>
-    
+<nav class="actionbar" aria-label="Ação principal">
+  <a class="btn btn--primary" href="mailto:caguiar@unb.br?subject=Parceria%20com%20o%20Lab%20Livre">Propor uma parceria</a>
+</nav>
+
+<script type="module" src="../../assets/taste/system.js"></script>
+<script type="module" src="../../assets/taste/motion/motion.js"></script>
+<script type="module" src="../../assets/taste/layout/layout.js"></script>
+
 </body>
-
 </html>
