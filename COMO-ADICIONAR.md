@@ -8,9 +8,11 @@ Este guia explica como adicionar novos itens (projetos, publicações, treinamen
 - [Publicações](#publicações)
 - [Linhas de Pesquisa (Treinamentos)](#linhas-de-pesquisa-treinamentos)
 - [Capacitação](#capacitação)
+- [Pesquisas Científicas (PDFs de artigos)](#pesquisas-científicas-pdfs-de-artigos)
 - [Referência do Template](#referência-do-template)
 - [Instalação e Configuração do Plugin](#instalação-e-configuração-do-plugin)
 - [Como Testar e Executar Localmente](#como-testar-e-executar-localmente)
+- [Versão em Inglês (English Version)](#versão-em-inglês-english-version)
 
 ---
 
@@ -278,6 +280,45 @@ links:
 
 ---
 
+## Pesquisas Científicas (PDFs de artigos)
+
+A página `/pesquisas/` (e `/en/research/`) lista os artigos e relatórios com botão para ler/baixar o PDF. Como o site é estático (GitHub Pages), "subir" um PDF significa colocá-lo no repositório.
+
+### Passo a passo:
+
+1. Coloque o PDF em `docs/assets/pdfs/pesquisas/` (ex.: `2025-meu-artigo.pdf`).
+2. Crie `docs/pesquisas/2025-meu-artigo.md` com o frontmatter abaixo.
+3. Repita em inglês em `docs/en/research/2025-meu-artigo.md` (mesmo PDF, textos traduzidos).
+
+```yaml
+---
+title: "Título do Artigo"
+date: 2025-09-01
+authors:
+  - "Autor 1"
+  - "Autor 2"
+venue: "Nome do evento/revista"   # Opcional
+description: "Resumo curto que aparece no card"
+pdf: "assets/pdfs/pesquisas/2025-meu-artigo.pdf"
+order: 1                          # Opcional
+---
+```
+
+| Campo | Obrigatório | Descrição |
+|-------|-------------|-----------|
+| `title` | Sim | Título do artigo |
+| `pdf` | Sim | Caminho do PDF, relativo à raiz do site |
+| `date` | Não | Data (YYYY-MM-DD), usada só para ordenar; não aparece no card |
+| `description` | Recomendado | Resumo mostrado no card |
+| `authors` | Não | Lista de autores |
+| `venue` | Não | Evento/revista (não aparece no card) |
+| `order` | Não | Ordem de exibição (menor = primeiro) |
+
+- **Template:** `theme/pesquisas.html` (cada item em `theme/partials/pesquisa.html`, estilos em `theme/assets/site.css`, busca num script curto no próprio template)
+- **Coleções:** `pesquisas` e `pesquisas_en` no `mkdocs.yml`
+
+---
+
 ## Referência do Template
 
 ### Como funciona:
@@ -398,3 +439,29 @@ Graças ao *Live Reload* nativo do framework, qualquer edição que você realiz
 **Última atualização:** Este guia reflete a estrutura atual do projeto. Para verificar campos atualizados, consulte sempre o template `theme/home.html`.
 
 
+
+---
+
+## Versão em Inglês (English Version)
+
+O site é bilíngue: a versão em português vive em `docs/` e a versão em inglês em `docs/en/`, com caminhos traduzidos:
+
+| Português | Inglês |
+|-----------|--------|
+| `/` (`docs/index.md`) | `/en/` (`docs/en/index.md`) |
+| `/sobre/` | `/en/about/` |
+| `/ResidenciaIA/` | `/en/ai-residency/` |
+| `docs/publications/` | `docs/en/publications/` |
+| `docs/projects/` | `docs/en/projects/` |
+| `docs/capacitacao/` | `docs/en/training/` |
+| `docs/treinamentos/` | `docs/en/research-lines/` |
+
+### Regras ao adicionar/editar conteúdo
+
+1. **Todo item novo deve ser criado nos dois idiomas** — o arquivo em `docs/<coleção>/` e o equivalente traduzido em `docs/en/<coleção-en>/` (mesma estrutura de frontmatter).
+2. Páginas em inglês declaram `lang: en` no frontmatter. É isso que faz o template renderizar navbar, rodapé e rótulos em inglês.
+3. Páginas navegáveis (home, sobre, publicações) declaram `translation:` com a URL da contraparte no outro idioma — é para onde o botão PT/EN da navbar aponta. Ex.: em `docs/sobre/index.md`, `translation: /en/about/`; em `docs/en/about/index.md`, `translation: /sobre/`.
+4. As coleções em inglês (`publications_en`, `projects_en`, `capacitacao_en`, `treinamentos_en`) estão configuradas no `mkdocs.yml` com `lang: en`, o que também formata as datas em inglês ("September 2025").
+5. Cada template serve os dois idiomas: `sobre.html` atende `/sobre/` e `/en/about/`, `residencia-ia-tic.html` atende `/ResidenciaIA/` e `/en/ai-residency/`, e o mesmo vale para `home.html`, `pesquisas.html` e `publicacao.html`. Textos curtos usam `{{ 'Funding' if en else 'Financiamento' }}`; trechos longos ficam em `{% if en %} ... {% else %} ... {% endif %}`. **Ao editar um texto, edite as duas versões.** As variáveis `lang`, `en`, `home`, `partner_href` e `partner_label` vêm do `main.html`.
+6. A equipe (retratos e nomes) fica em `theme/partials/equipe.html`, compartilhada pelas duas versões do Sobre. Para incluir alguém: um retrato quadrado de 240px em `theme/assets/img/retratos/` e uma linha na lista.
+7. Projetos, linhas de pesquisa e programas aceitam `summary` (uma linha curta) também em inglês; a Home usa o `summary` quando existe.

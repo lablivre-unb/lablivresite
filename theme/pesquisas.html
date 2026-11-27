@@ -1,0 +1,65 @@
+{% extends "main.html" %}
+{#- Pesquisas Científicas (/pesquisas/ e /en/research/): artigos e relatórios com PDF.
+    Plano em telas (1440x900), taste-skill: 1 hero split (foto) · 2 lista com busca · rodapé com fechamento.
+    A lista tem altura livre (exceção à regra de uma ou duas telas por seção): ela cresce a cada artigo
+    novo. Coleções: pesquisas, pesquisas_en. -#}
+
+{% block page_title %}{{ 'Scientific research · Lab Livre' if en else 'Pesquisas científicas · Lab Livre' }}{% endblock %}
+{% block page_description %}{{ 'Papers, reports and theses by Lab Livre, the free software lab at the University of Brasília, open to read and download as PDF.' if en else 'Artigos, relatórios e dissertações do Lab Livre, laboratório de software livre da UnB, abertos para ler e baixar em PDF.' }}{% endblock %}
+
+{% block content %}
+{%- set _pesquisas = pesquisas_en if en else pesquisas -%}
+
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-6">
+        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>{{ _pesquisas | length }} {{ 'open PDFs' if en else 'PDFs abertos' }}</p>
+        <h1 id="hero-h">{{ 'Scientific research from Lab Livre' if en else 'Pesquisas científicas do Lab Livre' }}</h1>
+        <p class="hero__lead">{{ 'Papers, reports and theses from the lab on digital participation, machine learning and energy, open as PDF.' if en else 'Artigos, relatórios e dissertações do laboratório sobre participação digital, aprendizado de máquina e energia, abertos em PDF.' }}</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="{{ partner_href }}">{{ partner_label }}<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="btn btn--secondary" href="#lista">{{ 'See the papers' if en else 'Ver os artigos' }}</a>
+        </div>
+      </div>
+      <div class="hero__media span-6 start-7">
+        <img src="{{ base_url }}/assets/img/historia/historia-2023-brasil-participativo.jpg" alt="{{ 'The Brasil Participativo team in front of the lab mural' if en else 'Equipe do Brasil Participativo em frente ao mural do laboratório' }}" width="1600" height="838" style="--ly-pos: 50% 40%" fetchpriority="high">
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section section--list" id="lista" aria-labelledby="lista-h">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <div><h2 id="lista-h">{{ 'Papers and reports' if en else 'Artigos e relatórios' }}</h2></div>
+        {% if _pesquisas %}
+        <div class="field search-field">
+          <label for="pesquisas-busca">{{ 'Search by title, author or topic' if en else 'Buscar por título, autor ou tema' }}</label>
+          <input type="search" id="pesquisas-busca" autocomplete="off" data-search=".pesquisa">
+        </div>
+        {% endif %}
+      </div>
+      <ul class="pesquisas">
+        {% for item in _pesquisas %}{% include "partials/pesquisa.html" %}{% endfor %}
+      </ul>
+      <p class="t-small muted" id="pesquisas-vazio" role="status" hidden>{{ 'No paper matches this search.' if en else 'Nenhum artigo corresponde a essa busca.' }}</p>
+    </div>
+  </section>
+{% endblock %}
+
+{% block extrascripts %}
+<script>
+/* busca da lista de pesquisas: esconde os itens cujo texto não contém o termo */
+(() => {
+  const input = document.getElementById('pesquisas-busca');
+  const empty = document.getElementById('pesquisas-vazio');
+  if (!input) return;
+  const items = [...document.querySelectorAll(input.dataset.search)];
+  input.addEventListener('input', () => {
+    const q = input.value.trim().toLocaleLowerCase();
+    let shown = 0;
+    for (const li of items) { const hit = !q || li.textContent.toLocaleLowerCase().includes(q); li.hidden = !hit; shown += hit; }
+    empty.hidden = shown !== 0;
+  });
+})();
+</script>
+{% endblock %}

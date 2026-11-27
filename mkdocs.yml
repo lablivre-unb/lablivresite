@@ -14,14 +14,38 @@ plugins:
         - name: publications
           path: publications/
           format_date: true
+          exclude:
+            - en/
         - name: projects
           path: projects/
           exclude:
             - gsoc-projects/
+            - en/
         - name: capacitacao
           path: capacitacao/
         - name: treinamentos
           path: treinamentos/
+        - name: pesquisas
+          path: pesquisas/
+          format_date: true
+        # English collections (see docs/en/)
+        - name: publications_en
+          path: en/publications/
+          format_date: true
+          lang: en
+        - name: projects_en
+          path: en/projects/
+          lang: en
+        - name: capacitacao_en
+          path: en/training/
+          lang: en
+        - name: treinamentos_en
+          path: en/research-lines/
+          lang: en
+        - name: pesquisas_en
+          path: en/research/
+          format_date: true
+          lang: en
 
 watch:
   - theme

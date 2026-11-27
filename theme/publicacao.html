@@ -4,36 +4,36 @@
     e tem o tamanho que tiver). Ação principal da página: o link da publicação. -#}
 {%- set m = page.meta -%}
 {%- set pub_href = (m.link if m.link.startswith('http') else base_url ~ '/' ~ m.link) if m.link else '' -%}
-{%- set pub_label = m.link_text | default('Ler o artigo original') -%}
+{%- set pub_label = m.link_text | default('Read the original article' if (m.lang == 'en') else 'Ler o artigo original') -%}
 
-{% block page_title %}{{ m.title | default(page.title) }} · Publicações do Lab Livre{% endblock %}
-{% block page_description %}{{ m.description | default('Publicação do Lab Livre, laboratório de software livre da UnB.') }}{% endblock %}
-{% block nav_action_href %}{{ pub_href if pub_href else 'mailto:caguiar@unb.br?subject=Parceria%20com%20o%20Lab%20Livre' }}{% endblock %}
-{% block nav_action_label %}{{ pub_label if pub_href else 'Propor uma parceria' }}{% endblock %}
+{% block page_title %}{{ m.title | default(page.title) }} · {{ 'Lab Livre publications' if en else 'Publicações do Lab Livre' }}{% endblock %}
+{% block page_description %}{{ m.description | default('Lab Livre publication.' if en else 'Publicação do Lab Livre, laboratório de software livre da UnB.') }}{% endblock %}
+{% block nav_action_href %}{{ pub_href if pub_href else partner_href }}{% endblock %}
+{% block nav_action_label %}{{ pub_label if pub_href else partner_label }}{% endblock %}
 
 {% block content %}
   <section class="hero hero--split" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-7">
-        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>{{ m.venue | default('Publicação') }}{% if m.date %} · {{ m.date.year if m.date.year else m.date }}{% endif %}</p>
+        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>{{ m.venue | default('Publication' if en else 'Publicação') }}{% if m.date %} · {{ m.date.year if m.date.year else m.date }}{% endif %}</p>
         <h1 id="hero-h">{{ m.title | default(page.title) }}</h1>
         {% if m.description %}<p class="hero__lead">{{ m.description }}</p>{% endif %}
         {% if m.authors %}<p class="t-small muted">{{ m.authors | join(', ') }}</p>{% endif %}
         <div class="btn-row">
           {% if pub_href %}<a class="btn btn--primary" href="{{ pub_href }}" rel="noopener">{{ pub_label }}<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>{% endif %}
-          <a class="btn btn--secondary" href="{{ base_url }}/#publicacoes">Ver todas as publicações</a>
+          <a class="btn btn--secondary" href="{{ home }}#publicacoes">{{ 'See all publications' if en else 'Ver todas as publicações' }}</a>
         </div>
       </div>
       {% if m.image %}
       <figure class="pub-cover span-4 start-9">
-        <img src="{{ base_url }}/{{ m.image }}" alt="{% if m.type == 'ebook' %}Capa{% else %}Imagem{% endif %} da publicação {{ m.title | default(page.title) }}" fetchpriority="high">
+        <img src="{{ base_url }}/{{ m.image }}" alt="{% if en %}{{ 'Cover' if m.type == 'ebook' else 'Image' }} of {% else %}{{ 'Capa' if m.type == 'ebook' else 'Imagem' }} da publicação {% endif %}{{ m.title | default(page.title) }}" fetchpriority="high">
       </figure>
       {% endif %}
     </div></div>
   </section>
 
   {% if page.content %}
-  <section class="section section--article" aria-label="Resumo da publicação">
+  <section class="section section--article" aria-label="{{ 'Publication summary' if en else 'Resumo da publicação' }}">
     <div class="wrap"><div class="article">{{ page.content }}</div></div>
   </section>
   {% endif %}

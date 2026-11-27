@@ -1,0 +1,12 @@
+{#- Um item da lista de pesquisas (theme/pesquisas.html). Recebe `item` e `en`. -#}
+<li class="pesquisa">
+  <h3>{% if item.pdf %}<a href="{{ base_url }}/{{ item.pdf }}" rel="noopener">{{ item.title }}</a>{% else %}{{ item.title }}{% endif %}</h3>
+  {% if item.authors %}<p class="t-small muted">{{ item.authors | join(', ') }}</p>{% endif %}
+  {% if item.description %}<p>{{ item.description }}</p>{% endif %}
+  {% if item.pdf %}
+  <p class="pesquisa__actions">
+    <a class="link" href="{{ base_url }}/{{ item.pdf }}" rel="noopener">{{ 'Read the PDF' if en else 'Ler o PDF' }}</a>
+    <a class="link" href="{{ base_url }}/{{ item.pdf }}" download>{{ 'Download' if en else 'Baixar' }}</a>
+  </p>
+  {% endif %}
+</li>

@@ -21,6 +21,7 @@ featured_stats:
     label: "dos conteúdos mencionam o TSE"
 template: publicacao.html
 description: "Boletim temático do Monitor de Cobertura: como a imprensa cobriu o canal de WhatsApp “Exército do Lula” de 05/10 a 26/10/2026."
+translation: /en/publications/2026-exercito-do-lula-bulletin/
 ---
 
 ## Sobre o boletim

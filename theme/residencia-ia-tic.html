@@ -1,14 +1,16 @@
 {% extends "main.html" %}
-{#- Residência em IA. Plano em telas (1440x900), taste-skill:
+{#- Residência em IA (/ResidenciaIA/ e /en/ai-residency/ com lang: en). Plano em telas (1440x900), taste-skill:
     1 hero split (arte oficial do programa) · 2 o programa (momento word-highlight) ·
-    3 o que oferece (lista + foto) · 4 quem pode participar e seleção (lista + etapas + foto) ·
-    5-6 perguntas (FAQ aberto) · 7 rodapé com fechamento (contato da Residência).
+    3 o que oferece (lista + foto) · 4 quem pode participar e seleção (etapas + foto) ·
+    5 perguntas (FAQ aberto) · 6 rodapé com fechamento (contato da Residência).
     Ação principal desta página: escrever para a equipe da Residência (inscrições encerradas). -#}
-{%- set ria_href = 'mailto:residencia-ia@eldorado.org.br?subject=Resid%C3%AAncia%20em%20IA' -%}
-{%- set ria_label = 'Escrever para a Residência' -%}
+{%- set _en = page.meta.lang == 'en' -%}
+{%- set ria_href = 'mailto:residencia-ia@eldorado.org.br?subject=' ~ ('AI%20Residency' if _en else 'Resid%C3%AAncia%20em%20IA') -%}
+{%- set ria_label = 'Email the Residency team' if _en else 'Escrever para a Residência' -%}
+{%- set arrow = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>' -%}
 
-{% block page_title %}Residência em IA em Brasília: formação gratuita com bolsa no Campus Gama{% endblock %}
-{% block page_description %}Oito meses de formação presencial em IA, machine learning e dados na UnB, gratuita e com bolsa auxílio, com o Instituto Eldorado.{% endblock %}
+{% block page_title %}{{ 'AI Residency in Brasília: free training with a scholarship at UnB' if en else 'Residência em IA em Brasília: formação gratuita com bolsa no Campus Gama' }}{% endblock %}
+{% block page_description %}{{ page.meta.description if page.meta.description else 'Oito meses de formação presencial em IA, machine learning e dados na UnB, gratuita e com bolsa auxílio, com o Instituto Eldorado.' }}{% endblock %}
 {% block nav_action_href %}{{ ria_href }}{% endblock %}
 {% block nav_action_label %}{{ ria_label }}{% endblock %}
 
@@ -23,33 +25,53 @@
   <section class="hero hero--split" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-5">
+        {% if en %}
+        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>2026 applications are closed</p>
+        <h1 id="hero-h">AI Residency in Brasília</h1>
+        <p class="hero__lead">Eight months of in-person training in AI, machine learning and data analysis at UnB's Gama Campus, free and with a scholarship.</p>
+        {% else %}
         <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Inscrições da turma de 2026 encerradas</p>
         <h1 id="hero-h">Residência em IA em Brasília</h1>
         <p class="hero__lead">Oito meses de formação presencial em inteligência artificial, machine learning e análise de dados no Campus Gama da UnB, gratuita e com bolsa auxílio.</p>
+        {% endif %}
         <div class="btn-row">
-          <a class="btn btn--primary" href="{{ ria_href }}">{{ ria_label }}<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-          <a class="btn btn--secondary" href="#perguntas">Ver as perguntas</a>
+          <a class="btn btn--primary" href="{{ ria_href }}">{{ ria_label }}{{ arrow }}</a>
+          <a class="btn btn--secondary" href="#perguntas">{{ 'See the questions' if en else 'Ver as perguntas' }}</a>
         </div>
       </div>
       <div class="hero__media span-6 start-7">
-        <img src="{{ base_url }}/assets/img/baner_residencia-ia.png" alt="Arte da Residência Tecnológica: Formação Avançada em Inteligência Artificial, com colagem de cérebro, mão robótica e circuito" width="2900" height="1610" style="--ly-pos: 50% 40%; object-fit: contain; background: #fff" fetchpriority="high">
+        <img src="{{ base_url }}/assets/img/baner_residencia-ia.png" alt="{{ 'Residência Tecnológica artwork: Advanced Training in Artificial Intelligence, with a collage of a brain, a robotic hand and a circuit' if en else 'Arte da Residência Tecnológica: Formação Avançada em Inteligência Artificial, com colagem de cérebro, mão robótica e circuito' }}" width="2900" height="1610" style="--ly-pos: 50% 40%; object-fit: contain; background: #fff" fetchpriority="high">
       </div>
     </div></div>
   </section>
 
-  <section class="section statement" id="programa" data-moment="word-highlight" aria-label="O programa">
+  <section class="section statement" id="programa" data-moment="word-highlight" aria-label="{{ 'The program' if en else 'O programa' }}">
     <div class="wrap">
+      {% if en %}
+      <p class="t-label">The program</p>
+      <p class="mo-wh__text">The AI Residency is run by Instituto Eldorado with UnB, is part of the Brazilian Artificial Intelligence Program of the Ministry of Science, Technology and Innovation, and is coordinated by Softex. Here you learn by <strong>doing</strong>, with mentors, on real projects.</p>
+      {% else %}
       <p class="t-label">O programa</p>
       <p class="mo-wh__text">A Residência em IA é do Instituto Eldorado com a UnB, faz parte do Programa Brasileiro de Inteligência Artificial do MCTI e é coordenada pela Softex. Aqui você aprende <strong>fazendo</strong>, com mentores, em projetos reais.</p>
+      {% endif %}
     </div>
   </section>
 
   <section class="section" id="oferta" aria-labelledby="oferta-h">
     <div class="wrap grid grid--top fill">
       <div class="span-7">
-        <div class="section-head">
-          <h2 id="oferta-h">O que a residência oferece</h2>
-        </div>
+        {% if en %}
+        <div class="section-head"><h2 id="oferta-h">What the residency offers</h2></div>
+        <ul class="rows">
+          <li><span class="rows__name">Cost<small>Every selected participant receives a scholarship.</small></span><span class="rows__value">Free</span></li>
+          <li><span class="rows__name">Length<small>Hands-on learning on real projects.</small></span><span class="rows__value">8 months</span></li>
+          <li><span class="rows__name">Classes<small>In person, three times a week, at UnB's Gama Campus.</small></span><span class="rows__value">Brasília (DF)</span></li>
+          <li><span class="rows__name">Cohorts<small>Cohort 1: Monday, Wednesday and Friday. Cohort 2: Tuesday, Thursday and Friday.</small></span><span class="rows__value">2 cohorts</span></li>
+          <li><span class="rows__name">Places<small>For students and graduates of any higher education institution.</small></span><span class="rows__value">150</span></li>
+          <li><span class="rows__name">Certificate<small>An extension certificate from UnB and Instituto Eldorado on completion.</small></span><span class="rows__value">Included</span></li>
+        </ul>
+        {% else %}
+        <div class="section-head"><h2 id="oferta-h">O que a residência oferece</h2></div>
         <ul class="rows">
           <li><span class="rows__name">Custo<small>Todos os selecionados recebem bolsa auxílio.</small></span><span class="rows__value">Gratuita</span></li>
           <li><span class="rows__name">Duração<small>Aprendizado prático em projetos reais.</small></span><span class="rows__value">8 meses</span></li>
@@ -58,14 +80,27 @@
           <li><span class="rows__name">Vagas<small>Para quem estuda ou já se formou em qualquer instituição de ensino superior.</small></span><span class="rows__value">150</span></li>
           <li><span class="rows__name">Certificado<small>Certificado de extensão da UnB e do Instituto Eldorado ao concluir.</small></span><span class="rows__value">Incluído</span></li>
         </ul>
+        {% endif %}
       </div>
-      <figure class="split-photo span-5 start-8" style="--pos: 60% 50%"><img src="{{ base_url }}/assets/img/nossos-principios.png" alt="Estudante programando em um notebook ligado a um monitor, numa bancada do laboratório" width="2880" height="2268" loading="lazy"></figure>
+      <figure class="split-photo span-5 start-8" style="--pos: 60% 50%"><img src="{{ base_url }}/assets/img/nossos-principios.png" alt="{{ 'A student coding on a laptop connected to a monitor at a lab bench' if en else 'Estudante programando em um notebook ligado a um monitor, numa bancada do laboratório' }}" width="2880" height="2268" loading="lazy"></figure>
     </div>
   </section>
 
   <section class="section" id="selecao" aria-labelledby="selecao-h">
     <div class="wrap grid grid--top fill">
       <div class="span-7">
+        {% if en %}
+        <div class="section-head">
+          <h2 id="selecao-h">Who can apply and how selection worked</h2>
+          <p>We ask for basic Python and data handling, classical and generative AI, calculus, linear algebra, probability and statistics.</p>
+        </div>
+        <ol class="steps">
+          <li><p><b>Application</b> through the online form, by 29 June 2026.</p></li>
+          <li><p><b>Online exam</b> on AI, mathematics, statistics, Python and data fundamentals.</p></li>
+          <li><p><b>Interview</b> and, when needed, further assessment by the committee.</p></li>
+        </ol>
+        <p class="t-small muted" style="margin-top: var(--s-6)">Results in July and classes from August 2026. Each step was announced by email.</p>
+        {% else %}
         <div class="section-head">
           <h2 id="selecao-h">Quem pode participar e como foi a seleção</h2>
           <p>Pedimos noções de Python e de manipulação de dados, IA clássica e generativa, cálculo, álgebra linear, probabilidade e estatística.</p>
@@ -76,24 +111,31 @@
           <li><p><b>Entrevista</b> e, quando preciso, outras avaliações da comissão.</p></li>
         </ol>
         <p class="t-small muted" style="margin-top: var(--s-6)">Resultados em julho e início das aulas em agosto de 2026. Cada etapa foi avisada por e-mail.</p>
+        {% endif %}
       </div>
-      <figure class="split-photo span-5 start-8" style="--pos: 50% 50%"><img src="{{ base_url }}/assets/img/historia/historia-2024.jpg" alt="Estudantes e professores reunidos diante de cartazes de uma dinâmica de trabalho" width="1600" height="900" loading="lazy"></figure>
+      <figure class="split-photo span-5 start-8" style="--pos: 50% 50%"><img src="{{ base_url }}/assets/img/historia/historia-2024.jpg" alt="{{ 'Students and professors gathered in front of posters from a workshop' if en else 'Estudantes e professores reunidos diante de cartazes de uma dinâmica de trabalho' }}" width="1600" height="900" loading="lazy"></figure>
     </div>
   </section>
 
   <section class="section" id="perguntas" aria-labelledby="perguntas-h">
     <div class="wrap grid grid--top">
       <div class="span-4">
-        <div class="section-head">
-          <h2 id="perguntas-h">Perguntas frequentes</h2>
-        </div>
+        <div class="section-head"><h2 id="perguntas-h">{{ 'Frequently asked questions' if en else 'Perguntas frequentes' }}</h2></div>
       </div>
       <div class="faq span-8 start-5">
+        {% if en %}
+        <div class="faq__item"><h3>Do I have to pay to take part?</h3><p>No. The residency is free from start to finish, and every selected participant receives a scholarship.</p></div>
+        <div class="faq__item"><h3>Are classes online or in person?</h3><p>In person, in Brasília (DF), at UnB's Gama Campus.</p></div>
+        <div class="faq__item"><h3>Do I need to study at UnB?</h3><p>No. A completed or ongoing degree from any higher education institution counts.</p></div>
+        <div class="faq__item"><h3>How did selection work?</h3><p>In three eliminatory stages: a profile review of the form (background, knowledge, experience and availability), an online technical exam and a final stage with complementary assessment when needed. The ranking added up the scores of the stages.</p></div>
+        <div class="faq__item"><h3>Is there a certificate?</h3><p>Yes. Those who complete the program receive a certificate at the end.</p></div>
+        {% else %}
         <div class="faq__item"><h3>É preciso pagar para participar?</h3><p>Não. A residência é gratuita do começo ao fim, e todos os selecionados recebem bolsa auxílio.</p></div>
         <div class="faq__item"><h3>As aulas são online ou presenciais?</h3><p>Presenciais, em Brasília (DF), no Campus Gama da UnB.</p></div>
         <div class="faq__item"><h3>Preciso estudar na UnB?</h3><p>Não. Vale curso superior concluído ou em andamento em qualquer instituição.</p></div>
         <div class="faq__item"><h3>Como foi a seleção?</h3><p>Em três etapas eliminatórias: análise do perfil no formulário (formação, conhecimentos, experiência e disponibilidade), prova online de conhecimentos técnicos e uma etapa final com avaliações complementares quando necessário. A classificação somou a pontuação das etapas.</p></div>
         <div class="faq__item"><h3>Tem certificado?</h3><p>Sim. Quem conclui recebe certificado ao fim do programa.</p></div>
+        {% endif %}
       </div>
     </div>
   </section>
@@ -103,11 +145,11 @@
     <div class="closing__cta close--photo">
       <div class="section-head--split">
         <div>
-          <h2 id="close-h">Dúvidas sobre a Residência em IA</h2>
-          <p class="t-lead">A equipe do Instituto Eldorado responde no e-mail residencia-ia@eldorado.org.br.</p>
+          <h2 id="close-h">{{ 'Questions about the AI Residency' if en else 'Dúvidas sobre a Residência em IA' }}</h2>
+          <p class="t-lead">{{ 'The Instituto Eldorado team answers at residencia-ia@eldorado.org.br.' if en else 'A equipe do Instituto Eldorado responde no e-mail residencia-ia@eldorado.org.br.' }}</p>
         </div>
-        <a class="btn btn--primary" href="{{ ria_href }}">{{ ria_label }}<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+        <a class="btn btn--primary" href="{{ ria_href }}">{{ ria_label }}{{ arrow }}</a>
       </div>
-      <div class="close__media"><img src="{{ base_url }}/assets/img/historia/historia-2026.jpg" alt="Equipe do Lab Livre reunida na entrada do laboratório, com os braços para cima" width="1600" height="1200" loading="lazy" style="object-position: 50% 45%"></div>
+      <div class="close__media"><img src="{{ base_url }}/assets/img/historia/historia-2026.jpg" alt="{{ 'Lab Livre team gathered at the lab entrance with their arms raised' if en else 'Equipe do Lab Livre reunida na entrada do laboratório, com os braços para cima' }}" width="1600" height="1200" loading="lazy" style="object-position: 50% 45%"></div>
     </div>
 {% endblock %}

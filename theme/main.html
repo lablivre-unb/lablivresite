@@ -4,22 +4,29 @@
     as marcas oficiais do Lab Livre e da FCTE são versões brancas), close-photo, rhythm dark-band,
     buttons tonal, marca: o símbolo do Lab Livre.
     Cada página pode trocar: page_title, page_description, nav_action_href, nav_action_label,
-    extrahead, content e close (a primeira linha do rodapé). -#}
-{%- set partner_href = 'mailto:caguiar@unb.br?subject=Parceria%20com%20o%20Lab%20Livre' -%}
-{%- set partner_label = 'Propor uma parceria' -%}
+    extrahead, content e close (a primeira linha do rodapé).
+    Idioma: `lang: en` no frontmatter da página (padrão: pt) e `translation:` com o caminho da versão
+    no outro idioma; as variáveis abaixo (lang, en, home, partner_*) valem em todos os templates. -#}
+{%- set lang = page.meta.lang if page and page.meta and page.meta.lang else 'pt' -%}
+{%- set en = lang == 'en' -%}
+{%- set home = base_url ~ ('/en/' if en else '/') -%}
+{%- set translation_url = base_url ~ (page.meta.translation if page and page.meta and page.meta.translation else ('/' if en else '/en/')) -%}
+{%- set partner_href = 'mailto:caguiar@unb.br?subject=' ~ ('Partnership%20with%20Lab%20Livre' if en else 'Parceria%20com%20o%20Lab%20Livre') -%}
+{%- set partner_label = 'Propose a partnership' if en else 'Propor uma parceria' -%}
 {%- set url = page.url if page else '' -%}
-<html lang="pt-BR" data-type="service" data-radius="soft" data-buttons="tonal" data-motion>
+<html lang="{{ 'en' if en else 'pt-BR' }}" data-type="service" data-radius="soft" data-buttons="tonal" data-motion>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{% block page_title %}{% if page and page.title and not page.is_homepage %}{{ page.title }} · {% endif %}Lab Livre: laboratório de software livre da UnB{% endblock %}</title>
-<meta name="description" content="{% block page_description %}{{ page.meta.description if page and page.meta and page.meta.description else 'Laboratório de pesquisa da FCTE/UnB que cria software livre com governos, empresas e sociedade civil, em IA, dados e participação digital.' }}{% endblock %}">
+<title>{% block page_title %}{% if page and page.title and page.title != 'Home' %}{{ page.title }} · {% endif %}{{ 'Lab Livre: free software lab at the University of Brasília' if en else 'Lab Livre: laboratório de software livre da UnB' }}{% endblock %}</title>
+<meta name="description" content="{% block page_description %}{{ page.meta.description if page and page.meta and page.meta.description else ('Research lab at FCTE, University of Brasília, that builds free software with governments, companies and civil society.' if en else 'Laboratório de pesquisa da FCTE/UnB que cria software livre com governos, empresas e sociedade civil, em IA, dados e participação digital.') }}{% endblock %}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{{ self.page_title() }}">
 <meta property="og:description" content="{{ self.page_description() }}">
 <meta property="og:image" content="{{ config.site_url }}assets/img/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 {% if page and page.canonical_url %}<link rel="canonical" href="{{ page.canonical_url }}">{% endif %}
+<link rel="alternate" hreflang="{{ 'pt-BR' if en else 'en' }}" href="{{ translation_url }}">
 <link rel="icon" type="image/png" href="{{ base_url }}/assets/img/favicon.png">
 <meta name="theme-color" content="#ffffff">
 <meta name="site-kind" content="other">
@@ -41,16 +48,28 @@
 <body>
 <header class="nav nav--centre">
   <div class="wrap nav__bar">
-    <a class="skip-link" href="#top">Pular para o conteúdo</a>
-    <a class="nav__logo" href="{{ base_url }}/"><img class="lab-mark" src="{{ base_url }}/assets/img/favicon.png" alt="" width="23" height="32"><span class="lab-name">Lab Livre</span></a>
-    <nav class="nav__links" aria-label="Principal">
-      <div class="nav__item"><a class="nav__link" href="{{ base_url }}/#projetos">Projetos</a></div>
-      <div class="nav__item"><a class="nav__link" href="{{ base_url }}/#publicacoes">Publicações</a></div>
+    <a class="skip-link" href="#top">{{ 'Skip to content' if en else 'Pular para o conteúdo' }}</a>
+    <span class="nav__brand">
+      <a class="nav__logo" href="{{ home }}"><img class="lab-mark" src="{{ base_url }}/assets/img/favicon.png" alt="" width="23" height="32"><span class="lab-name">Lab Livre</span></a>
+      <a class="nav__unb" href="https://www.unb.br/" rel="noopener"><img src="{{ base_url }}/assets/img/unb-logo.png" alt="Universidade de Brasília" width="732" height="188"></a>
+    </span>
+    <nav class="nav__links" aria-label="{{ 'Main' if en else 'Principal' }}">
+      {% if en %}
+      <div class="nav__item"><a class="nav__link" href="{{ home }}#projetos">Projects</a></div>
+      <div class="nav__item"><a class="nav__link" href="{{ home }}#publicacoes">Publications</a></div>
+      <div class="nav__item"><a class="nav__link" href="{{ base_url }}/en/research/"{% if url.startswith('en/research') %} aria-current="page"{% endif %}>Research</a></div>
+      <div class="nav__item"><a class="nav__link" href="{{ base_url }}/en/ai-residency/"{% if url.startswith('en/ai-residency') %} aria-current="page"{% endif %}>Residency</a></div>
+      <div class="nav__item"><a class="nav__link" href="{{ base_url }}/en/about/"{% if url.startswith('en/about') %} aria-current="page"{% endif %}>About</a></div>
+      {% else %}
+      <div class="nav__item"><a class="nav__link" href="{{ home }}#projetos">Projetos</a></div>
+      <div class="nav__item"><a class="nav__link" href="{{ home }}#publicacoes">Publicações</a></div>
+      <div class="nav__item"><a class="nav__link" href="{{ base_url }}/pesquisas/"{% if url.startswith('pesquisas') %} aria-current="page"{% endif %}>Pesquisas</a></div>
       <div class="nav__item"><a class="nav__link" href="{{ base_url }}/ResidenciaIA/"{% if url.startswith('ResidenciaIA') %} aria-current="page"{% endif %}>Residência</a></div>
       <div class="nav__item"><a class="nav__link" href="{{ base_url }}/sobre/"{% if url.startswith('sobre') %} aria-current="page"{% endif %}>Sobre</a></div>
-      <div class="nav__item"><a class="nav__link" href="{{ base_url }}/sobre/#equipe">Equipe</a></div>
+      {% endif %}
     </nav>
     <div class="nav__actions">
+      <a class="nav__link nav__lang" href="{{ translation_url }}" hreflang="{{ 'pt-BR' if en else 'en' }}" lang="{{ 'pt-BR' if en else 'en' }}">{{ 'Português' if en else 'English' }}</a>
       <a class="btn btn--primary" href="{% block nav_action_href %}{{ partner_href }}{% endblock %}">{% block nav_action_label %}{{ partner_label }}{% endblock %}</a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
@@ -73,53 +92,71 @@
     <div class="closing__cta close--photo">
       <div class="section-head--split">
         <div>
-          <h2 id="close-h">Proponha um projeto ao Lab Livre</h2>
-          <p class="t-lead">Órgãos públicos, empresas e organizações da sociedade civil escrevem para a coordenação, no e-mail caguiar@unb.br.</p>
+          <h2 id="close-h">{{ 'Propose a project to Lab Livre' if en else 'Proponha um projeto ao Lab Livre' }}</h2>
+          <p class="t-lead">{{ 'Public bodies, companies and civil society organizations write to the coordination at caguiar@unb.br.' if en else 'Órgãos públicos, empresas e organizações da sociedade civil escrevem para a coordenação, no e-mail caguiar@unb.br.' }}</p>
         </div>
         <a class="btn btn--primary" href="{{ partner_href }}">{{ partner_label }}<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
-      <div class="close__media"><img src="{{ base_url }}/assets/img/historia/historia-2026.jpg" alt="Equipe do Lab Livre reunida na entrada do laboratório, com os braços para cima" width="1600" height="1200" loading="lazy" style="object-position: 50% 45%"></div>
+      <div class="close__media"><img src="{{ base_url }}/assets/img/historia/historia-2026.jpg" alt="{{ 'Lab Livre team gathered at the lab entrance with their arms raised' if en else 'Equipe do Lab Livre reunida na entrada do laboratório, com os braços para cima' }}" width="1600" height="1200" loading="lazy" style="object-position: 50% 45%"></div>
     </div>
     {% endblock %}
     <div class="closing__links">
       <div class="grid">
         <div class="span-4 stack-4">
-          <a class="nav__logo" href="{{ base_url }}/"><img class="lab-mark" src="{{ base_url }}/assets/img/favicon.png" alt="" width="29" height="40"><span class="lab-name">Lab Livre</span></a>
-          <p class="t-small muted">Laboratório de Competência em Software Livre da Faculdade de Ciências e Tecnologias em Engenharia (FCTE), Universidade de Brasília, Campus Gama.</p>
+          <a class="nav__logo" href="{{ home }}"><img class="lab-mark" src="{{ base_url }}/assets/img/favicon.png" alt="" width="29" height="40"><span class="lab-name">Lab Livre</span></a>
+          <p class="t-small muted">{{ 'Free Software Competence Laboratory of the Faculty of Science and Technology in Engineering (FCTE), University of Brasília, Gama Campus.' if en else 'Laboratório de Competência em Software Livre da Faculdade de Ciências e Tecnologias em Engenharia (FCTE), Universidade de Brasília, Campus Gama.' }}</p>
         </div>
+        {% if en %}
+        <div class="span-2 footer__col"><h3>The lab</h3><ul>
+          <li><a href="{{ base_url }}/en/about/#historia">History</a></li>
+          <li><a href="{{ base_url }}/en/about/#equipe">Team</a></li>
+          <li><a href="{{ base_url }}/en/about/#parceiros">Partners</a></li>
+        </ul></div>
+        <div class="span-2 footer__col"><h3>Research</h3><ul>
+          <li><a href="{{ home }}#projetos">Projects</a></li>
+          <li><a href="{{ base_url }}/en/research/">Scientific research</a></li>
+          <li><a href="{{ home }}#publicacoes">Publications</a></li>
+        </ul></div>
+        <div class="span-2 footer__col"><h3>Training</h3><ul>
+          <li><a href="{{ base_url }}/en/ai-residency/">AI Residency</a></li>
+          <li><a href="{{ home }}#formacao">Programs</a></li>
+          <li><a href="{{ home }}#metodo">How we work</a></li>
+        </ul></div>
+        {% else %}
         <div class="span-2 footer__col"><h3>Laboratório</h3><ul>
           <li><a href="{{ base_url }}/sobre/#historia">História</a></li>
           <li><a href="{{ base_url }}/sobre/#equipe">Equipe</a></li>
           <li><a href="{{ base_url }}/sobre/#parceiros">Parceiros</a></li>
         </ul></div>
         <div class="span-2 footer__col"><h3>Pesquisa</h3><ul>
-          <li><a href="{{ base_url }}/#projetos">Projetos</a></li>
-          <li><a href="{{ base_url }}/#linhas">Linhas de pesquisa</a></li>
-          <li><a href="{{ base_url }}/#publicacoes">Publicações</a></li>
+          <li><a href="{{ home }}#projetos">Projetos</a></li>
+          <li><a href="{{ base_url }}/pesquisas/">Pesquisas científicas</a></li>
+          <li><a href="{{ home }}#publicacoes">Publicações</a></li>
         </ul></div>
         <div class="span-2 footer__col"><h3>Formação</h3><ul>
           <li><a href="{{ base_url }}/ResidenciaIA/">Residência em IA</a></li>
-          <li><a href="{{ base_url }}/#formacao">Programas</a></li>
-          <li><a href="{{ base_url }}/#metodo">Como trabalhamos</a></li>
+          <li><a href="{{ home }}#formacao">Programas</a></li>
+          <li><a href="{{ home }}#metodo">Como trabalhamos</a></li>
         </ul></div>
-        <div class="span-2 footer__col"><h3>Redes</h3><ul>
+        {% endif %}
+        <div class="span-2 footer__col"><h3>{{ 'Follow us' if en else 'Redes' }}</h3><ul>
           <li><a href="https://www.instagram.com/lab.livre/" rel="noopener">Instagram</a></li>
           <li><a href="https://www.linkedin.com/company/lab-livre/" rel="noopener">LinkedIn</a></li>
           <li><a href="https://github.com/lablivre-unb" rel="noopener">GitHub</a></li>
         </ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; {{ build_date_utc.strftime('%Y') }} Lab Livre · Coordenação: Carla Rocha · <a href="mailto:caguiar@unb.br">caguiar@unb.br</a> · Conteúdo sob <a href="https://creativecommons.org/licenses/by/4.0/deed.pt_BR" rel="noopener license">licença CC BY 4.0</a></span>
+        <span>&copy; {{ build_date_utc.strftime('%Y') }} Lab Livre · {{ 'Coordinator' if en else 'Coordenação' }}: Carla Rocha · <a href="mailto:caguiar@unb.br">caguiar@unb.br</a> · {% if en %}Content under a <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0 license</a>{% else %}Conteúdo sob <a href="https://creativecommons.org/licenses/by/4.0/deed.pt_BR" rel="noopener license">licença CC BY 4.0</a>{% endif %}</span>
         <span class="footer__brands">
-          <img src="{{ base_url }}/assets/img/fcte-logo.png" alt="FCTE, Faculdade de Ciências e Tecnologias em Engenharia" width="623" height="85" loading="lazy">
-          <img class="footer__unb" src="{{ base_url }}/assets/img/unb-logo.png" alt="Universidade de Brasília" width="732" height="188" loading="lazy">
+          <img src="{{ base_url }}/assets/img/fcte-logo.png" alt="FCTE, {{ 'Faculty of Science and Technology in Engineering' if en else 'Faculdade de Ciências e Tecnologias em Engenharia' }}" width="623" height="85" loading="lazy">
+          <img class="footer__unb" src="{{ base_url }}/assets/img/unb-logo.png" alt="{{ 'University of Brasília' if en else 'Universidade de Brasília' }}" width="732" height="188" loading="lazy">
         </span>
       </div>
     </div>
   </div>
 </footer>
 
-<nav class="actionbar" aria-label="Ação principal">
+<nav class="actionbar" aria-label="{{ 'Main action' if en else 'Ação principal' }}">
   <a class="btn btn--primary" href="{{ self.nav_action_href() }}">{{ self.nav_action_label() }}</a>
 </nav>
 

@@ -2,9 +2,11 @@
 {#- Sobre. Plano em telas (1440x900), taste-skill:
     1 hero photo (equipelab) · 2-5 história (momento photo-chapters, quatro capítulos) ·
     6 missão e princípios (momento picture-develops) · 7-8 equipe (coordenação + mural de retratos, .g2) ·
-    9 parceiros (logos por grupo) · 10 artigos mais citados · 11 rodapé com fechamento. -#}
+    9 parceiros (logos por grupo) · 10 artigos mais citados · 11 rodapé com fechamento.
+    Serve /sobre/ e /en/about/ (lang: en); a equipe vem de partials/equipe.html. -#}
+{% from "partials/equipe.html" import equipe %}
 
-{% block page_title %}Sobre o Lab Livre: laboratório da UnB desde 2012{% endblock %}
+{% block page_title %}{{ 'About Lab Livre: a University of Brasília lab since 2012' if en else 'Sobre o Lab Livre: laboratório da UnB desde 2012' }}{% endblock %}
 
 {% block moments_head %}
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
@@ -15,27 +17,25 @@
 {% endblock %}
 
 {% block content %}
-{%- set partner_href = 'mailto:caguiar@unb.br?subject=Parceria%20com%20o%20Lab%20Livre' -%}
-{%- set equipe = page.meta.equipe or [] -%}
 {%- set parceiros = [
-  {'grupo': 'Universidades', 'itens': [
-    {'nome': 'Universidade de Brasília', 'url': 'https://www.unb.br/', 'logo': 'UnB.png'},
-    {'nome': 'Universidade Federal do Pará', 'url': 'https://ufpa.br/', 'logo': 'ufpa.png'},
+  {'grupo': 'Universidades', 'group': 'Universities', 'itens': [
+    {'nome': 'Universidade de Brasília', 'name': 'University of Brasília', 'url': 'https://www.unb.br/', 'logo': 'UnB.png'},
+    {'nome': 'Universidade Federal do Pará', 'name': 'Federal University of Pará', 'url': 'https://ufpa.br/', 'logo': 'ufpa.png'},
     {'nome': 'Universidad Politécnica de Madrid', 'url': 'https://www.upm.es/', 'logo': 'politecnica.png'}]},
-  {'grupo': 'Setor público', 'itens': [
-    {'nome': 'Ministério da Educação', 'url': 'https://www.gov.br/mec/pt-br', 'logo': 'educacao.png'},
-    {'nome': 'Ministério da Igualdade Racial', 'url': 'https://www.gov.br/igualdaderacial/pt-br', 'logo': 'igualdaderacial.png'},
-    {'nome': 'Ministério das Cidades', 'url': 'https://www.gov.br/cidades/pt-br', 'logo': 'cidades.png'},
+  {'grupo': 'Setor público', 'group': 'Public sector', 'itens': [
+    {'nome': 'Ministério da Educação', 'name': 'Ministry of Education', 'url': 'https://www.gov.br/mec/pt-br', 'logo': 'educacao.png'},
+    {'nome': 'Ministério da Igualdade Racial', 'name': 'Ministry of Racial Equality', 'url': 'https://www.gov.br/igualdaderacial/pt-br', 'logo': 'igualdaderacial.png'},
+    {'nome': 'Ministério das Cidades', 'name': 'Ministry of Cities', 'url': 'https://www.gov.br/cidades/pt-br', 'logo': 'cidades.png'},
     {'nome': 'Dataprev', 'url': 'https://dataprev.gov.br/', 'logo': 'dataprev.png'},
     {'nome': 'FAP-DF', 'url': 'https://www.fap.df.gov.br/', 'logo': 'fapdf.png'},
     {'nome': 'Ipea', 'url': 'https://www.ipea.gov.br/', 'logo': 'Ipea.png'}]},
-  {'grupo': 'Sociedade civil', 'itens': [
+  {'grupo': 'Sociedade civil', 'group': 'Civil society', 'itens': [
     {'nome': 'Instituto Cidade Democrática', 'url': 'https://cidadedemocratica.org.br/', 'logo': 'cidadedemocratica.png'},
     {'nome': 'Brisa', 'url': 'https://brisabr.com.br/', 'logo': 'brisa.png'},
     {'nome': 'Instituto Eldorado', 'url': 'https://eldorado.org.br/', 'logo': 'eldorado.png'}]},
-  {'grupo': 'Setor privado', 'itens': [
+  {'grupo': 'Setor privado', 'group': 'Private sector', 'itens': [
     {'nome': 'Bosch', 'url': 'https://www.bosch.com.br/', 'logo': 'bosch.png'}]},
-  {'grupo': 'Comunidades de software livre', 'itens': [
+  {'grupo': 'Comunidades de software livre', 'group': 'Free software communities', 'itens': [
     {'nome': 'Decidim', 'url': 'https://decidim.org/', 'logo': 'decidim.png'},
     {'nome': 'Google Summer of Code', 'url': 'https://summerofcode.withgoogle.com/', 'logo': 'summerofcode.png'},
     {'nome': 'Gov Hub', 'url': 'https://gov-hub.io/', 'logo': 'govhub.png'},
@@ -45,14 +45,19 @@
 ] -%}
 
   <section class="hero hero--photo" data-enter data-calm="left" aria-labelledby="hero-h">
-    <img class="hero__bg" src="{{ base_url }}/assets/img/equipelab.jpg" alt="Cerca de cinquenta pessoas da equipe do Lab Livre posando juntas diante de um mural colorido" width="2560" height="1385" style="--ly-pos: 62% 45%; --ly-pos-phone: 50% 50%" fetchpriority="high">
+    <img class="hero__bg" src="{{ base_url }}/assets/img/equipelab.jpg" alt="{{ 'About fifty people from the Lab Livre team posing together in front of a colourful mural' if en else 'Cerca de cinquenta pessoas da equipe do Lab Livre posando juntas diante de um mural colorido' }}" width="2560" height="1385" style="--ly-pos: 62% 45%; --ly-pos-phone: 50% 50%" fetchpriority="high">
     <div class="wrap"><div class="hero-text">
       <div class="hero__text">
+        {% if en %}
+        <h1 id="hero-h">A University of Brasília lab since 2012</h1>
+        <p class="hero__lead">Founded as LAPPIS at the Gama Faculty, it now does applied research in free software.</p>
+        {% else %}
         <h1 id="hero-h">Um laboratório da UnB desde 2012</h1>
         <p class="hero__lead">Nasceu como LAPPIS na Faculdade do Gama e hoje faz pesquisa aplicada em software livre.</p>
+        {% endif %}
         <div class="btn-row">
-          <a class="btn btn--primary" href="{{ partner_href }}">Propor uma parceria<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-          <a class="btn btn--secondary" href="#equipe">Ver a equipe</a>
+          <a class="btn btn--primary" href="{{ partner_href }}">{{ partner_label }}<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="btn btn--secondary" href="#equipe">{{ 'See the team' if en else 'Ver a equipe' }}</a>
         </div>
       </div>
     </div></div>
@@ -60,6 +65,34 @@
 
   <section class="section" id="historia" data-moment="photo-chapters" aria-labelledby="historia-h">
     <div class="wrap mo-ph">
+      {% if en %}
+      <div class="mo-ph__head">
+        <h2 id="historia-h">From LAPPIS to Lab Livre</h2>
+        <p>Fourteen years of applied research at the Gama Faculty, now FCTE, with partners such as the Presidency of the Republic, ministries, Bosch and Instituto Eldorado.</p>
+      </div>
+      <ol class="mo-ph__list">
+        <li class="mo-ph__ch">
+          <figure class="mo-ph__pic"><img src="{{ base_url }}/assets/img/historia/historia-2013-bancada.jpg" alt="Students around a bench with laptops at the lab, in 2013" width="918" height="580"></figure>
+          <h3>2012: LAPPIS is founded</h3>
+          <p>Professor Hilmer Rodrigues Neri creates the lab in the Software Engineering program, around agile methods, quality and product engineering.</p>
+        </li>
+        <li class="mo-ph__ch">
+          <figure class="mo-ph__pic"><img src="{{ base_url }}/assets/img/historia/historia-2017.jpg" alt="Students and professors standing between the lab benches, in 2017" width="1600" height="585"></figure>
+          <h3>2015 to 2017: new research lines</h3>
+          <p>Paulo Meirelles brings continuous delivery, free software and the Brazilian Public Software Portal. Carla Rocha, Fábio Macedo Mendes and Renato Coral join later.</p>
+        </li>
+        <li class="mo-ph__ch">
+          <figure class="mo-ph__pic"><img src="{{ base_url }}/assets/img/historia/historia-2023-presidencia.jpg" alt="The lab team in a hall of the Presidency of the Republic, in 2023" width="1600" height="1267"></figure>
+          <h3>2023: Brasil Participativo</h3>
+          <p>With the National Secretariat for Social Participation, the lab builds the Federal Government's digital participation platform as free software.</p>
+        </li>
+        <li class="mo-ph__ch">
+          <figure class="mo-ph__pic"><img src="{{ base_url }}/assets/img/historia/historia-2025.jpg" alt="The team applauding at the new Lab Livre space, in 2025" width="1600" height="1066"></figure>
+          <h3>After the pandemic: Lab Livre</h3>
+          <p>LAPPIS becomes the Free Software Competence Laboratory and turns to AI, data, open science, MLOps and digital health.</p>
+        </li>
+      </ol>
+      {% else %}
       <div class="mo-ph__head">
         <h2 id="historia-h">Do LAPPIS ao Lab Livre</h2>
         <p>Catorze anos de pesquisa aplicada na Faculdade do Gama, hoje FCTE, com parcerias na Presidência da República, em ministérios, na Bosch e no Instituto Eldorado.</p>
@@ -86,12 +119,27 @@
           <p>O LAPPIS vira Laboratório de Competência em Software Livre e passa a pesquisar IA, dados, ciência aberta, MLOps e saúde digital.</p>
         </li>
       </ol>
+      {% endif %}
     </div>
   </section>
 
   <section class="section" id="missao" style="--hm: 2" aria-labelledby="missao-h">
     <div class="wrap grid grid--top fill">
       <div class="span-7">
+        {% if en %}
+        <div class="section-head">
+          <h2 id="missao-h">Mission and principles</h2>
+          <p>To promote free software and the digital commons through applied research, and to train young people, women and underrepresented groups to lead technology in Brazil.</p>
+        </div>
+        <ul class="rows rows--compact">
+          <li><span class="rows__name">Open knowledge<small>Free access to code, data and scientific knowledge.</small></span></li>
+          <li><span class="rows__name">Inclusion and diversity<small>Room for underrepresented voices in technology.</small></span></li>
+          <li><span class="rows__name">Collaboration<small>Building together, inside and outside academia.</small></span></li>
+          <li><span class="rows__name">Transparency and ethics<small>Open processes, decisions and results.</small></span></li>
+          <li><span class="rows__name">Purpose-driven innovation<small>Solutions to real social challenges.</small></span></li>
+          <li><span class="rows__name">Social commitment<small>Community impact at the centre of the work.</small></span></li>
+        </ul>
+        {% else %}
         <div class="section-head">
           <h2 id="missao-h">Missão e princípios</h2>
           <p>Promover o software livre e os comuns digitais com pesquisa aplicada, e formar jovens, mulheres e grupos sub-representados para liderar a tecnologia no Brasil.</p>
@@ -104,8 +152,9 @@
           <li><span class="rows__name">Inovação com propósito<small>Soluções para desafios sociais reais.</small></span></li>
           <li><span class="rows__name">Compromisso social<small>O impacto na comunidade no centro do trabalho.</small></span></li>
         </ul>
+        {% endif %}
       </div>
-      <figure class="split-photo span-5 start-8" data-moment="picture-develops" style="--pos: 50% 40%"><img src="{{ base_url }}/assets/img/nossa-missao.png" alt="Equipe comemorando com os braços para cima na frente do laboratório" width="2880" height="2252" loading="lazy"></figure>
+      <figure class="split-photo span-5 start-8" data-moment="picture-develops" style="--pos: 50% 40%"><img src="{{ base_url }}/assets/img/nossa-missao.png" alt="{{ 'The team celebrating with their arms raised in front of the lab' if en else 'Equipe comemorando com os braços para cima na frente do laboratório' }}" width="2880" height="2252" loading="lazy"></figure>
     </div>
   </section>
 
@@ -113,21 +162,35 @@
     <div class="wrap">
       <div class="group">
         <div class="section-head">
+          {% if en %}
+          <h2 id="equipe-h">Team</h2>
+          <p>{{ equipe | length }} people: research professors, undergraduate and graduate students, collaborating researchers and partner startups.</p>
+          {% else %}
           <h2 id="equipe-h">Equipe</h2>
           <p>{{ equipe | length }} pessoas entre professores, estudantes de graduação e pós-graduação, pesquisadores colaboradores e startups parceiras.</p>
+          {% endif %}
         </div>
-        <div class="wall" role="list" aria-label="Retratos da equipe">
+        <div class="wall" role="list" aria-label="{{ 'Team portraits' if en else 'Retratos da equipe' }}">
           {% for pessoa in equipe %}<img role="listitem" src="{{ base_url }}/{{ pessoa.foto }}" alt="{{ pessoa.nome }}" title="{{ pessoa.nome }}" width="240" height="240" loading="lazy">{% endfor %}
         </div>
       </div>
       <div class="grid grid--top fill coord">
         <div class="coord__text span-7 stack-4">
+          {% if en %}
+          <p class="t-label muted">Coordination</p>
+          <h3>Carla Rocha</h3>
+          <p>Professor at FCTE, University of Brasília, with a PhD in image processing. She coordinates the lab and is the contact for new partnerships.</p>
+          <p><a class="link" href="mailto:caguiar@unb.br">caguiar@unb.br</a></p>
+          <p>Gama Campus, University of Brasília</p>
+          <p><a class="link" href="https://scholar.google.com.br/citations?user=_y8XHnAAAAAJ&amp;hl=en" rel="noopener">Google Scholar profile</a></p>
+          {% else %}
           <p class="t-label muted">Coordenação</p>
           <h3>Carla Rocha</h3>
           <p>Professora da FCTE/UnB e doutora em processamento de imagens. Coordena o laboratório e é o contato para novas parcerias.</p>
           <p><a class="link" href="mailto:caguiar@unb.br">caguiar@unb.br</a></p>
           <p>Campus Gama, Universidade de Brasília</p>
           <p><a class="link" href="https://scholar.google.com.br/citations?user=_y8XHnAAAAAJ&amp;hl=pt-BR" rel="noopener">Perfil no Google Acadêmico</a></p>
+          {% endif %}
         </div>
         <img class="coord__img span-4 start-9" src="{{ base_url }}/assets/img/Equipe/Rocha Carla.png" alt="Carla Rocha" width="400" height="500" loading="lazy">
       </div>
@@ -137,15 +200,15 @@
   <section class="section" id="parceiros" style="--hm: 2" aria-labelledby="parceiros-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="parceiros-h">Parceiros</h2>
-        <p>Instituições com quem o laboratório já fez pesquisa, formou estudantes ou publicou software.</p>
+        <h2 id="parceiros-h">{{ 'Partners' if en else 'Parceiros' }}</h2>
+        <p>{{ 'Institutions the lab has done research with, trained students with or released software with.' if en else 'Instituições com quem o laboratório já fez pesquisa, formou estudantes ou publicou software.' }}</p>
       </div>
       <div class="partners">
         {% for g in parceiros %}
         <div>
-          <h3>{{ g.grupo }}</h3>
+          <h3>{{ g.group if en else g.grupo }}</h3>
           <ul>
-            {% for p in g.itens %}<li><a href="{{ p.url }}" rel="noopener" aria-label="{{ p.nome }}"><img src="{{ base_url }}/assets/img/parceiros/{{ p.logo }}" alt="{{ p.nome }}" loading="lazy"></a></li>{% endfor %}
+            {% for p in g.itens %}<li><a href="{{ p.url }}" rel="noopener" aria-label="{{ (p.name or p.nome) if en else p.nome }}"><img src="{{ base_url }}/assets/img/parceiros/{{ p.logo }}" alt="{{ (p.name or p.nome) if en else p.nome }}" loading="lazy"></a></li>{% endfor %}
           </ul>
         </div>
         {% endfor %}
@@ -157,23 +220,23 @@
     <div class="wrap grid grid--top fill">
       <div class="span-7">
         <div class="section-head">
-          <h2 id="artigos-h">Artigos mais citados</h2>
-          <p class="t-small muted">Citações segundo o Google Acadêmico em julho de 2026.</p>
+          <h2 id="artigos-h">{{ 'Most cited papers' if en else 'Artigos mais citados' }}</h2>
+          <p class="t-small muted">{{ 'Citations according to Google Scholar in July 2026.' if en else 'Citações segundo o Google Acadêmico em julho de 2026.' }}</p>
         </div>
         <ul class="rows rows--compact">
-          <li><span class="rows__name"><a href="https://scholar.google.com.br/citations?view_op=view_citation&amp;hl=pt-BR&amp;user=LnO5njYAAAAJ&amp;citation_for_view=LnO5njYAAAAJ:LkGwnXOMwfcC" rel="noopener">A survey of DevOps concepts and challenges</a><small>Leite, Rocha, Kon, Milojicic e Meirelles · ACM Computing Surveys, 2019</small></span><span class="rows__value">852 citações</span></li>
-          <li><span class="rows__name"><a href="https://scholar.google.com.br/citations?view_op=view_citation&amp;hl=pt-BR&amp;user=LnO5njYAAAAJ&amp;citation_for_view=LnO5njYAAAAJ:dhFuZR0502QC" rel="noopener">Training software engineers using open-source software: the students' perspective</a><small>Pinto, Ferreira, Souza, Steinmacher e Meirelles · ICSE-SEET, 2019</small></span><span class="rows__value">75 citações</span></li>
-          <li><span class="rows__name"><a href="https://scholar.google.com.br/citations?view_op=view_citation&amp;hl=pt-BR&amp;user=LnO5njYAAAAJ&amp;citation_for_view=LnO5njYAAAAJ:vV6vV6tmYwMC" rel="noopener">The organization of software teams in the quest for continuous delivery</a><small>Leite, Pinto, Kon e Meirelles · Information and Software Technology, 2021</small></span><span class="rows__value">55 citações</span></li>
-          <li><span class="rows__name"><a href="https://scholar.google.com.br/citations?view_op=view_citation&amp;hl=pt-BR&amp;user=_y8XHnAAAAAJ&amp;citation_for_view=_y8XHnAAAAAJ:WF5omc3nYNoC" rel="noopener">FLOSS FAQ chatbot project reuse: how to allow nonexperts to develop a chatbot</a><small>Lacerda e Aguiar · OpenSym, 2019</small></span><span class="rows__value">38 citações</span></li>
-          <li><span class="rows__name"><a href="https://scholar.google.com.br/citations?view_op=view_citation&amp;hl=pt-BR&amp;user=_y8XHnAAAAAJ&amp;citation_for_view=_y8XHnAAAAAJ:UebtZRa9Y70C" rel="noopener">Qualifying software engineers undergraduates in DevOps</a><small>Alves e Rocha · ICSE-SEET, 2021</small></span><span class="rows__value">34 citações</span></li>
+          <li><span class="rows__name"><a href="https://scholar.google.com.br/citations?view_op=view_citation&amp;hl=pt-BR&amp;user=LnO5njYAAAAJ&amp;citation_for_view=LnO5njYAAAAJ:LkGwnXOMwfcC" rel="noopener">A survey of DevOps concepts and challenges</a><small>Leite, Rocha, Kon, Milojicic {{ 'and' if en else 'e' }} Meirelles · ACM Computing Surveys, 2019</small></span><span class="rows__value">852 {{ 'citations' if en else 'citações' }}</span></li>
+          <li><span class="rows__name"><a href="https://scholar.google.com.br/citations?view_op=view_citation&amp;hl=pt-BR&amp;user=LnO5njYAAAAJ&amp;citation_for_view=LnO5njYAAAAJ:dhFuZR0502QC" rel="noopener">Training software engineers using open-source software: the students' perspective</a><small>Pinto, Ferreira, Souza, Steinmacher {{ 'and' if en else 'e' }} Meirelles · ICSE-SEET, 2019</small></span><span class="rows__value">75 {{ 'citations' if en else 'citações' }}</span></li>
+          <li><span class="rows__name"><a href="https://scholar.google.com.br/citations?view_op=view_citation&amp;hl=pt-BR&amp;user=LnO5njYAAAAJ&amp;citation_for_view=LnO5njYAAAAJ:vV6vV6tmYwMC" rel="noopener">The organization of software teams in the quest for continuous delivery</a><small>Leite, Pinto, Kon {{ 'and' if en else 'e' }} Meirelles · Information and Software Technology, 2021</small></span><span class="rows__value">55 {{ 'citations' if en else 'citações' }}</span></li>
+          <li><span class="rows__name"><a href="https://scholar.google.com.br/citations?view_op=view_citation&amp;hl=pt-BR&amp;user=_y8XHnAAAAAJ&amp;citation_for_view=_y8XHnAAAAAJ:WF5omc3nYNoC" rel="noopener">FLOSS FAQ chatbot project reuse: how to allow nonexperts to develop a chatbot</a><small>Lacerda {{ 'and' if en else 'e' }} Aguiar · OpenSym, 2019</small></span><span class="rows__value">38 {{ 'citations' if en else 'citações' }}</span></li>
+          <li><span class="rows__name"><a href="https://scholar.google.com.br/citations?view_op=view_citation&amp;hl=pt-BR&amp;user=_y8XHnAAAAAJ&amp;citation_for_view=_y8XHnAAAAAJ:UebtZRa9Y70C" rel="noopener">Qualifying software engineers undergraduates in DevOps</a><small>Alves {{ 'and' if en else 'e' }} Rocha · ICSE-SEET, 2021</small></span><span class="rows__value">34 {{ 'citations' if en else 'citações' }}</span></li>
         </ul>
       </div>
       <div class="span-4 start-9 stack-4">
-        <h3 class="t-card">Perfis no Google Acadêmico</h3>
+        <h3 class="t-card">{{ 'Google Scholar profiles' if en else 'Perfis no Google Acadêmico' }}</h3>
         <ul class="rows">
-          <li><span class="rows__name"><a href="https://scholar.google.com.br/citations?user=_y8XHnAAAAAJ&amp;hl=pt-BR" rel="noopener">Carla Rocha</a><small>Universidade de Brasília</small></span></li>
-          <li><span class="rows__name"><a href="https://scholar.google.com.br/citations?user=LnO5njYAAAAJ&amp;hl=pt-BR" rel="noopener">Paulo Meirelles</a><small>Universidade de São Paulo</small></span></li>
-          <li><span class="rows__name"><a href="https://scholar.google.com.br/citations?hl=pt-BR&amp;user=6SXMxtIAAAAJ" rel="noopener">Renato Coral Sampaio</a><small>Universidade de Brasília</small></span></li>
+          <li><span class="rows__name"><a href="https://scholar.google.com.br/citations?user=_y8XHnAAAAAJ&amp;hl=pt-BR" rel="noopener">Carla Rocha</a><small>{{ 'University of Brasília' if en else 'Universidade de Brasília' }}</small></span></li>
+          <li><span class="rows__name"><a href="https://scholar.google.com.br/citations?user=LnO5njYAAAAJ&amp;hl=pt-BR" rel="noopener">Paulo Meirelles</a><small>{{ 'University of São Paulo' if en else 'Universidade de São Paulo' }}</small></span></li>
+          <li><span class="rows__name"><a href="https://scholar.google.com.br/citations?hl=pt-BR&amp;user=6SXMxtIAAAAJ" rel="noopener">Renato Coral Sampaio</a><small>{{ 'University of Brasília' if en else 'Universidade de Brasília' }}</small></span></li>
         </ul>
       </div>
     </div>
