@@ -21,20 +21,33 @@
   {'grupo': 'Universidades', 'group': 'Universities', 'itens': [
     {'nome': 'Universidade de Brasília', 'name': 'University of Brasília', 'url': 'https://www.unb.br/', 'logo': 'UnB.png'},
     {'nome': 'Universidade Federal do Pará', 'name': 'Federal University of Pará', 'url': 'https://ufpa.br/', 'logo': 'ufpa.png'},
-    {'nome': 'Universidad Politécnica de Madrid', 'url': 'https://www.upm.es/', 'logo': 'politecnica.png'}]},
+    {'nome': 'IME-USP', 'url': 'https://www.ime.usp.br/'},
+    {'nome': 'Universidad Politécnica de Madrid', 'url': 'https://www.upm.es/', 'logo': 'politecnica.png'},
+    {'nome': 'MIT Media Lab · Camera Culture', 'url': 'https://www.media.mit.edu/groups/camera-culture/overview/'}]},
   {'grupo': 'Setor público', 'group': 'Public sector', 'itens': [
     {'nome': 'Ministério da Educação', 'name': 'Ministry of Education', 'url': 'https://www.gov.br/mec/pt-br', 'logo': 'educacao.png'},
     {'nome': 'Ministério da Igualdade Racial', 'name': 'Ministry of Racial Equality', 'url': 'https://www.gov.br/igualdaderacial/pt-br', 'logo': 'igualdaderacial.png'},
     {'nome': 'Ministério das Cidades', 'name': 'Ministry of Cities', 'url': 'https://www.gov.br/cidades/pt-br', 'logo': 'cidades.png'},
+    {'nome': 'MinC', 'completo': 'Ministério da Cultura', 'full': 'Ministry of Culture', 'url': 'https://www.gov.br/cultura/pt-br'},
+    {'nome': 'MGI', 'completo': 'Ministério da Gestão e da Inovação em Serviços Públicos', 'full': 'Ministry of Management and Innovation in Public Services', 'url': 'https://www.gov.br/gestao/pt-br'},
+    {'nome': 'Secretaria-Geral da Presidência', 'name': 'General Secretariat of the Presidency', 'url': 'https://www.gov.br/secretariageral/pt-br'},
     {'nome': 'Dataprev', 'url': 'https://dataprev.gov.br/', 'logo': 'dataprev.png'},
     {'nome': 'FAP-DF', 'url': 'https://www.fap.df.gov.br/', 'logo': 'fapdf.png'},
     {'nome': 'Ipea', 'url': 'https://www.ipea.gov.br/', 'logo': 'Ipea.png'}]},
   {'grupo': 'Sociedade civil', 'group': 'Civil society', 'itens': [
     {'nome': 'Instituto Cidade Democrática', 'url': 'https://cidadedemocratica.org.br/', 'logo': 'cidadedemocratica.png'},
     {'nome': 'Brisa', 'url': 'https://brisabr.com.br/', 'logo': 'brisa.png'},
-    {'nome': 'Instituto Eldorado', 'url': 'https://eldorado.org.br/', 'logo': 'eldorado.png'}]},
+    {'nome': 'Instituto Eldorado', 'url': 'https://eldorado.org.br/', 'logo': 'eldorado.png'},
+    {'nome': 'Sleeping Giants Brasil', 'url': 'https://sleepinggiantsbrasil.com/', 'logo': 'sleepinggiants.png'}]},
   {'grupo': 'Setor privado', 'group': 'Private sector', 'itens': [
-    {'nome': 'Bosch', 'url': 'https://www.bosch.com.br/', 'logo': 'bosch.png'}]},
+    {'nome': 'Bosch', 'url': 'https://www.bosch.com.br/', 'logo': 'bosch.png'},
+    {'nome': 'Apple Ltda'},
+    {'nome': 'INOVA'}]},
+  {'grupo': 'Startups', 'group': 'Startups', 'itens': [
+    {'nome': 'DexLabs'},
+    {'nome': 'Pencil'},
+    {'nome': 'Capibaribi'},
+    {'nome': 'Abacaxi'}]},
   {'grupo': 'Comunidades de software livre', 'group': 'Free software communities', 'itens': [
     {'nome': 'Decidim', 'url': 'https://decidim.org/', 'logo': 'decidim.png'},
     {'nome': 'Google Summer of Code', 'url': 'https://summerofcode.withgoogle.com/', 'logo': 'summerofcode.png'},
@@ -208,7 +221,10 @@
         <div>
           <h3>{{ g.group if en else g.grupo }}</h3>
           <ul>
-            {% for p in g.itens %}<li><a href="{{ p.url }}" rel="noopener" aria-label="{{ (p.name or p.nome) if en else p.nome }}"><img src="{{ base_url }}/assets/img/parceiros/{{ p.logo }}" alt="{{ (p.name or p.nome) if en else p.nome }}" loading="lazy"></a></li>{% endfor %}
+            {% for p in g.itens %}{% set _nome = (p.name or p.nome) if en else p.nome %}<li>
+              {%- if p.url %}<a href="{{ p.url }}" rel="noopener"{% if p.logo %} aria-label="{{ _nome }}"{% endif %}>{% endif -%}
+              {%- if p.logo %}<img src="{{ base_url }}/assets/img/parceiros/{{ p.logo }}" alt="{{ _nome }}" loading="lazy">{% else %}<span class="partners__name">{% if p.completo %}<abbr title="{{ (p.full or p.completo) if en else p.completo }}">{{ _nome }}</abbr>{% else %}{{ _nome }}{% endif %}</span>{% endif -%}
+              {%- if p.url %}</a>{% endif %}</li>{% endfor %}
           </ul>
         </div>
         {% endfor %}
