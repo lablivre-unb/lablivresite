@@ -12,7 +12,7 @@
 {% block nav_action_label %}{{ pub_label if pub_href else partner_label }}{% endblock %}
 
 {% block content %}
-  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+  <section class="hero hero--split hero--pub" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-7">
         <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>{{ m.venue | default('Publication' if en else 'Publicação') }}{% if m.date %} · {{ m.date.year if m.date.year else m.date }}{% endif %}</p>

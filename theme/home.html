@@ -84,7 +84,9 @@
           <li>
             <span class="rows__logo">{% if proj.text_logo %}<span class="rows__wordmark">{{ proj.text_logo }}</span>{% else %}<img src="{{ base_url }}/{{ proj.image }}" alt="" loading="lazy">{% endif %}</span>
             <span class="rows__name"><a href="{{ proj.link }}" rel="noopener">{{ proj.title }}</a>{% if proj.financing or proj.partner %}<small>{% if proj.financing %}{{ 'Funding' if en else 'Financiamento' }}: {{ proj.financing }}{% endif %}{% if proj.financing and proj.partner %} · {% endif %}{% if proj.partner %}{{ 'Partner' if en else 'Parceria' }}: {{ proj.partner }}{% endif %}</small>{% endif %}</span>
-            <p>{{ proj.summary | default(proj.description) }}{% if proj.link %} <a class="link rows__more" href="{{ proj.link }}" rel="noopener">{{ 'Learn more' if en else 'Saiba mais' }}<span class="sr-only"> {{ 'about' if en else 'sobre' }} {{ proj.title }}</span></a>{% endif %}</p>
+            {%- set more -%}{{ 'Learn more' if en else 'Saiba mais' }}<span class="sr-only"> {{ 'about' if en else 'sobre' }} {{ proj.title }}</span>{%- endset %}
+            <p>{{ proj.summary | default(proj.description) }}{% if proj.link %} <a class="link rows__more rows__more--inline" href="{{ proj.link }}" rel="noopener">{{ more }}</a>{% endif %}</p>
+            {% if proj.link %}<a class="link rows__more rows__more--side" href="{{ proj.link }}" rel="noopener">{{ more }}</a>{% endif %}
           </li>
           {% endfor %}
         </ul>
