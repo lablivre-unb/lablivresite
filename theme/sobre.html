@@ -1,720 +1,181 @@
 {% extends "main.html" %}
+{#- Sobre. Plano em telas (1440x900), taste-skill:
+    1 hero photo (equipelab) · 2-5 história (momento photo-chapters, quatro capítulos) ·
+    6 missão e princípios (momento picture-develops) · 7-8 equipe (coordenação + mural de retratos, .g2) ·
+    9 parceiros (logos por grupo) · 10 artigos mais citados · 11 rodapé com fechamento. -#}
 
-{% block extrahead %}
-<link rel="stylesheet" href="{{ base_url }}/assets/sobre/sobre.css">
-<script src="{{ base_url }}/assets/sobre/sobre.js" defer></script>
+{% block page_title %}Sobre o Lab Livre: laboratório da UnB desde 2012{% endblock %}
+
+{% block moments_head %}
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="{{ base_url }}/assets/taste/moments/moments.js">
+<link rel="modulepreload" href="{{ base_url }}/assets/taste/moments/lib.js">
+<link rel="modulepreload" href="{{ base_url }}/assets/taste/moments/photo-chapters/moment.js">
+<link rel="modulepreload" href="{{ base_url }}/assets/taste/moments/picture-develops/moment.js">
 {% endblock %}
 
 {% block content %}
-<main class="sobre-main">
-    <section class="sobre-section historia-section" id="historia">
-        <div class="container">
-            <div class="row g-0">
-                <div class="col-12">
-                    <div class="sobre-title-wrapper">
-                        <h2 class="sobre-section-title">
-                            <span class="title-line">A história do Lab Livre</span>
-                        </h2>
-                    </div>
-                </div>
-            </div>
-            <div class="row g-0">
-                <div class="col-lg-10 col-12">
-                    <div class="sobre-content-wrapper historia-content">
-                        <p class="sobre-text">
-                            Em 2012 foi fundado na Faculdade do Gama da Universidade de Brasília (FGA/UnB) e vinculado ao curso de Engenharia de Software, o <strong>Laboratório Avançado de Produção, Pesquisa e Inovação em Software (LAPPIS)</strong> pelo professor Hilmer Rodrigues Neri. Seu propósito era desenvolver pesquisa aplicada com impacto real sobre desafios concretos da sociedade, organizada em linhas como métodos ágeis, melhoria contínua, qualidade de software e engenharia de produto.
-                        </p>
-                        <p class="sobre-text">
-                            Em 2015, a chegada do professor Paulo Meirelles ampliou o escopo do laboratório, com a introdução de linhas voltadas a entrega contínua, modelos de codesenvolvimento entre governo e academia e software livre. Entre os marcos desse período, destaca-se a participação no desenvolvimento do Portal do Software Público Brasileiro, pesquisa realizada em parceria com o Governo Federal.
-                        </p>
-                        <p class="sobre-text">
-                            Em 2017, o ingresso dos professores Carla Rocha, Fábio Macedo Mendes e Renato Coral consolidou as linhas existentes e abriu novas frentes: DevOps, MLOps, linguagens de programação, jogos, IoT, cidades inteligentes e aspectos humanos e de diversidade na Engenharia de Software.
-                        </p>
-                        <!-- TODO: incluir citações dos principais artigos de Carla e Paulo sobre os projetos -->
-                        <p class="sobre-text">
-                            A esse esforço soma-se um princípio que orienta o laboratório desde a origem: se a universidade é pública e a pesquisa é financiada com recursos públicos, seus resultados devem ser abertos e acessíveis. Por isso, além dos artigos científicos em conferências e jornais de referência, o laboratório publica relatórios técnicos e ebooks escritos em linguagem acessível ao público amplo.
-                        </p>
-                        <p class="sobre-text">
-                            Ao longo desse percurso, o laboratório consolidou duas capacidades centrais. A primeira é a de conduzir pesquisa aplicada multidisciplinar em parceria com instituições públicas, empresas e organizações da sociedade civil. A segunda é uma metodologia própria de ensino-aprendizagem, baseada na aprendizagem orientada à experiência: os alunos bolsistas amadurecem habilidades técnicas e não técnicas ao mesmo tempo em que iniciam sua carreira científica. Nesse modelo, os professores lideram a pesquisa e pesquisadores colaboradores apoiam os pesquisadores de graduação no desenvolvimento de projetos junto às instituições parceiras.
-                        </p>
-                        <p class="sobre-text">
-                            No período pós-pandemia, com a renovação do corpo discente, o laboratório iniciou um importante processo de renovação institucional. O movimento foi além da atualização da identidade visual: representou uma evolução da própria missão e da forma como o laboratório se posiciona diante dos novos desafios tecnológicos e sociais. Foi nesse contexto que o LAPPIS passou a se chamar <strong>Laboratório de Competência em Software Livre (Lab Livre)</strong>, nome que traduz de maneira mais ampla seus valores e sua atuação.
-                        </p>
-                        <p class="sobre-text">
-                            A mudança de nome acompanhou a expansão do escopo. Hoje o Lab Livre realiza pesquisa aplicada em Inteligência Artificial, Engenharia de Dados, Ciência Aberta, DevOps, MLOps, participação digital, saúde digital (e-Health) e transformação digital do setor público. A nova identidade reforça princípios que sempre estiveram presentes em sua trajetória — liberdade tecnológica, colaboração, compartilhamento de conhecimento e inovação aberta, agora à frente de um ecossistema mais amplo de pesquisa e desenvolvimento.
-                        </p>
-                        <p class="sobre-text">
-                            Ao longo desses 14 anos, o laboratório construiu parcerias com instituições como Presidência da República, Ministério da Cultura, Ministério da Igualdade Racial, Ministério da Gestão e da Inovação em Serviços Públicos (MGI), Ministério da Educação (MEC), Fundação de Apoio à Pesquisa do Distrito Federal (FAP-DF), Positivo Tecnologia, Bosch e Instituto Eldorado, entre outras.
-                        </p>
-                    </div>
-                </div>
-            </div>
-            <div class="row g-0">
-                <div class="col-12">
-                    <div class="historia-galeria-wrapper">
-                        <p class="historia-galeria-hint">Nossa linha do tempo em imagens</p>
-                        <ol class="historia-timeline">
-                            <li class="historia-item">
-                                <span class="historia-ponto" aria-hidden="true"></span>
-                                <p class="historia-ano">2013</p>
-                                <div class="historia-figuras">
-                                    <figure class="historia-figura" style="--ar: 1.356;">
-                                        <img src="{{ base_url }}/assets/img/historia/historia-2013.jpg" alt="Estudantes trabalhando nas salas do laboratório em 2013" width="1600" height="1180" loading="lazy">
-                                        <figcaption>Laboratório em 2013</figcaption>
-                                    </figure>
-                                </div>
-                            </li>
-                            <li class="historia-item">
-                                <span class="historia-ponto" aria-hidden="true"></span>
-                                <p class="historia-ano">2017</p>
-                                <div class="historia-figuras">
-                                    <figure class="historia-figura" style="--ar: 2.735;">
-                                        <img src="{{ base_url }}/assets/img/historia/historia-2017.jpg" alt="Equipe reunida no espaço do laboratório em 2017" width="1600" height="585" loading="lazy">
-                                        <figcaption>Laboratório em 2017</figcaption>
-                                    </figure>
-                                </div>
-                            </li>
-                            <li class="historia-item">
-                                <span class="historia-ponto" aria-hidden="true"></span>
-                                <p class="historia-ano">2019</p>
-                                <div class="historia-figuras">
-                                    <figure class="historia-figura" style="--ar: 1.747;">
-                                        <img src="{{ base_url }}/assets/img/historia/historia-2019-madri.jpg" alt="Pesquisadores do laboratório em atividade colaborativa em Madri, em 2019" width="1600" height="916" loading="lazy">
-                                        <figcaption>Laboratório em Madri, 2019</figcaption>
-                                    </figure>
-                                </div>
-                            </li>
-                            <li class="historia-item">
-                                <span class="historia-ponto" aria-hidden="true"></span>
-                                <p class="historia-ano">2023</p>
-                                <div class="historia-figuras">
-                                    <figure class="historia-figura" style="--ar: 1.263;">
-                                        <img src="{{ base_url }}/assets/img/historia/historia-2023-presidencia.jpg" alt="Equipe do laboratório na Presidência da República em 2023" width="1600" height="1267" loading="lazy">
-                                        <figcaption>Laboratório na Presidência da República, 2023</figcaption>
-                                    </figure>
-                                    <figure class="historia-figura" style="--ar: 1.909;">
-                                        <img src="{{ base_url }}/assets/img/historia/historia-2023-brasil-participativo.jpg" alt="Equipe do projeto Brasil Participativo reunida no laboratório em 2023" width="1600" height="838" loading="lazy">
-                                        <figcaption>Equipe do Brasil Participativo, 2023</figcaption>
-                                    </figure>
-                                </div>
-                            </li>
-                            <li class="historia-item">
-                                <span class="historia-ponto" aria-hidden="true"></span>
-                                <p class="historia-ano">2024</p>
-                                <div class="historia-figuras">
-                                    <figure class="historia-figura" style="--ar: 1.778;">
-                                        <img src="{{ base_url }}/assets/img/historia/historia-2024.jpg" alt="Equipe do laboratório reunida durante uma dinâmica de trabalho em 2024" width="1600" height="900" loading="lazy">
-                                        <figcaption>Laboratório em 2024</figcaption>
-                                    </figure>
-                                </div>
-                            </li>
-                            <li class="historia-item">
-                                <span class="historia-ponto" aria-hidden="true"></span>
-                                <p class="historia-ano">2025</p>
-                                <div class="historia-figuras">
-                                    <figure class="historia-figura" style="--ar: 1.501;">
-                                        <img src="{{ base_url }}/assets/img/historia/historia-2025.jpg" alt="Equipe do laboratório aplaudindo na nova sede do Lab Livre em 2025" width="1600" height="1066" loading="lazy">
-                                        <figcaption>Laboratório em 2025</figcaption>
-                                    </figure>
-                                </div>
-                            </li>
-                            <li class="historia-item">
-                                <span class="historia-ponto" aria-hidden="true"></span>
-                                <p class="historia-ano">2026</p>
-                                <div class="historia-figuras">
-                                    <figure class="historia-figura" style="--ar: 1.333;">
-                                        <img src="{{ base_url }}/assets/img/historia/historia-2026.jpg" alt="Equipe do laboratório reunida na entrada do Lab Livre em 2026" width="1600" height="1200" loading="lazy">
-                                        <figcaption>Laboratório em 2026</figcaption>
-                                    </figure>
-                                </div>
-                            </li>
-                        </ol>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+{%- set partner_href = 'mailto:caguiar@unb.br?subject=Parceria%20com%20o%20Lab%20Livre' -%}
+{%- set equipe = page.meta.equipe or [] -%}
+{%- set parceiros = [
+  {'grupo': 'Universidades', 'itens': [
+    {'nome': 'Universidade de Brasília', 'url': 'https://www.unb.br/', 'logo': 'UnB.png'},
+    {'nome': 'Universidade Federal do Pará', 'url': 'https://ufpa.br/', 'logo': 'ufpa.png'},
+    {'nome': 'Universidad Politécnica de Madrid', 'url': 'https://www.upm.es/', 'logo': 'politecnica.png'}]},
+  {'grupo': 'Setor público', 'itens': [
+    {'nome': 'Ministério da Educação', 'url': 'https://www.gov.br/mec/pt-br', 'logo': 'educacao.png'},
+    {'nome': 'Ministério da Igualdade Racial', 'url': 'https://www.gov.br/igualdaderacial/pt-br', 'logo': 'igualdaderacial.png'},
+    {'nome': 'Ministério das Cidades', 'url': 'https://www.gov.br/cidades/pt-br', 'logo': 'cidades.png'},
+    {'nome': 'Dataprev', 'url': 'https://dataprev.gov.br/', 'logo': 'dataprev.png'},
+    {'nome': 'FAP-DF', 'url': 'https://www.fap.df.gov.br/', 'logo': 'fapdf.png'},
+    {'nome': 'Ipea', 'url': 'https://www.ipea.gov.br/', 'logo': 'Ipea.png'}]},
+  {'grupo': 'Sociedade civil', 'itens': [
+    {'nome': 'Instituto Cidade Democrática', 'url': 'https://cidadedemocratica.org.br/', 'logo': 'cidadedemocratica.png'},
+    {'nome': 'Brisa', 'url': 'https://brisabr.com.br/', 'logo': 'brisa.png'},
+    {'nome': 'Instituto Eldorado', 'url': 'https://eldorado.org.br/', 'logo': 'eldorado.png'}]},
+  {'grupo': 'Setor privado', 'itens': [
+    {'nome': 'Bosch', 'url': 'https://www.bosch.com.br/', 'logo': 'bosch.png'}]},
+  {'grupo': 'Comunidades de software livre', 'itens': [
+    {'nome': 'Decidim', 'url': 'https://decidim.org/', 'logo': 'decidim.png'},
+    {'nome': 'Google Summer of Code', 'url': 'https://summerofcode.withgoogle.com/', 'logo': 'summerofcode.png'},
+    {'nome': 'Gov Hub', 'url': 'https://gov-hub.io/', 'logo': 'govhub.png'},
+    {'nome': 'Debian', 'url': 'https://www.debian.org/', 'logo': 'debian.png'},
+    {'nome': 'Noosfero', 'url': 'https://noosfero.org/', 'logo': 'noosfero.png'},
+    {'nome': 'Empurrando Juntas (EJ)', 'url': 'https://sobre.ejparticipe.org/', 'logo': 'ej.png'}]}
+] -%}
 
-    <section class="sobre-section principios-section">
-        <div class="container">
-            <div class="row align-items-center g-0 sobre-row principios-row">
-                <div class="col-lg-6 col-md-12">
-                    <div class="sobre-title-wrapper">
-                        <h2 class="sobre-section-title">
-                            <span class="title-line">Nossos Princípios</span>
-                        </h2>
-                    </div>
-                    <div class="sobre-content-wrapper">
-                        <p class="sobre-text">
-                            <strong>Liberdade e conhecimento aberto</strong> – defendemos o acesso livre ao código, dados e conhecimento científico.
-                            <strong>Inclusão e diversidade</strong> – acolhemos e fortalecemos vozes sub-representadas na tecnologia.
-                            <strong>Colaboração</strong> – construímos coletivamente, dentro e fora da academia.
-                            <strong>Transparência e ética</strong> – operamos com abertura em processos, decisões e resultados.
-                            <strong>Inovação com propósito</strong> – criamos soluções que respondem a desafios sociais reais.
-                            <strong>Compromisso social</strong> – colocamos o impacto comunitário no centro do nosso trabalho.
-                        </p>
-                    </div>
-                </div>
-                <div class="col-lg-6 col-md-12">
-                    <div class="sobre-image-wrapper">
-                        <img src="{{ base_url }}/assets/img/nossos-principios.png" alt="Nossos Princípios" class="sobre-image">
-                    </div>
-                </div>
-            </div>
+  <section class="hero hero--photo" data-enter data-calm="left" aria-labelledby="hero-h">
+    <img class="hero__bg" src="{{ base_url }}/assets/img/equipelab.jpg" alt="Cerca de cinquenta pessoas da equipe do Lab Livre posando juntas diante de um mural colorido" width="2560" height="1385" style="--ly-pos: 62% 45%; --ly-pos-phone: 50% 50%" fetchpriority="high">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__text">
+        <h1 id="hero-h">Um laboratório da UnB desde 2012</h1>
+        <p class="hero__lead">Nasceu como LAPPIS na Faculdade do Gama e hoje faz pesquisa aplicada em software livre.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="{{ partner_href }}">Propor uma parceria<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="btn btn--secondary" href="#equipe">Ver a equipe</a>
         </div>
-    </section>
+      </div>
+    </div></div>
+  </section>
 
-    <div class="wave-divider wave-1">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320" preserveAspectRatio="none">
-            <path fill="#FFFFFF" fill-opacity="1"
-                d="M0,64L48,96C96,128,192,192,288,197.3C384,203,480,149,576,122.7C672,96,768,96,864,128C960,160,1056,224,1152,218.7C1248,213,1344,139,1392,101.3L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z">
-            </path>
-        </svg>
+  <section class="section" id="historia" data-moment="photo-chapters" aria-labelledby="historia-h">
+    <div class="wrap mo-ph">
+      <div class="mo-ph__head">
+        <h2 id="historia-h">Do LAPPIS ao Lab Livre</h2>
+        <p>Catorze anos de pesquisa aplicada na Faculdade do Gama, hoje FCTE, com parcerias na Presidência da República, em ministérios, na Bosch e no Instituto Eldorado.</p>
+      </div>
+      <ol class="mo-ph__list">
+        <li class="mo-ph__ch">
+          <figure class="mo-ph__pic"><img src="{{ base_url }}/assets/img/historia/historia-2013-bancada.jpg" alt="Estudantes em volta de uma bancada com notebooks, no laboratório em 2013" width="918" height="580"></figure>
+          <h3>2012: nasce o LAPPIS</h3>
+          <p>O professor Hilmer Rodrigues Neri cria o laboratório no curso de Engenharia de Software, com métodos ágeis, qualidade e engenharia de produto.</p>
+        </li>
+        <li class="mo-ph__ch">
+          <figure class="mo-ph__pic"><img src="{{ base_url }}/assets/img/historia/historia-2017.jpg" alt="Estudantes e professores de pé entre as bancadas do laboratório, em 2017" width="1600" height="585"></figure>
+          <h3>2015 a 2017: novas linhas</h3>
+          <p>Paulo Meirelles traz entrega contínua, software livre e o Portal do Software Público. Depois chegam Carla Rocha, Fábio Macedo Mendes e Renato Coral.</p>
+        </li>
+        <li class="mo-ph__ch">
+          <figure class="mo-ph__pic"><img src="{{ base_url }}/assets/img/historia/historia-2023-presidencia.jpg" alt="Equipe do laboratório reunida num saguão da Presidência da República, em 2023" width="1600" height="1267"></figure>
+          <h3>2023: Brasil Participativo</h3>
+          <p>Com a Secretaria Nacional de Participação Social, o laboratório desenvolve em software livre a plataforma de participação digital do Governo Federal.</p>
+        </li>
+        <li class="mo-ph__ch">
+          <figure class="mo-ph__pic"><img src="{{ base_url }}/assets/img/historia/historia-2025.jpg" alt="Equipe aplaudindo na nova sede do Lab Livre, em 2025" width="1600" height="1066"></figure>
+          <h3>Depois da pandemia: Lab Livre</h3>
+          <p>O LAPPIS vira Laboratório de Competência em Software Livre e passa a pesquisar IA, dados, ciência aberta, MLOps e saúde digital.</p>
+        </li>
+      </ol>
     </div>
+  </section>
 
-    <section class="sobre-section missao-section">
-        <div class="container">
-            <div class="row align-items-center g-0 sobre-row missao-row">
-                <div class="col-lg-6 col-md-12">
-                    <div class="sobre-image-wrapper">
-                        <img src="{{ base_url }}/assets/img/nossa-missao.png" alt="Nossa Missão" class="sobre-image">
-                    </div>
-                </div>
-                <div class="col-lg-6 col-md-12">
-                    <div class="sobre-title-wrapper">
-                        <h2 class="sobre-section-title">Nossa Missão</h2>
-                    </div>
-                    <div class="sobre-content-wrapper">
-                        <p class="sobre-text">
-                            Promover a cultura do software livre e dos comuns digitais por meio de pesquisa aplicada e inovação tecnológica.
-                            Capacitamos jovens, mulheres e grupos sub-representados para liderar transformações sociais e tecnológicas no Brasil,
-                            desenvolvendo soluções que democratizam o acesso à tecnologia e geram impacto social sustentável.
-                        </p>
-                    </div>
-                </div>
-            </div>
+  <section class="section" id="missao" style="--hm: 2" aria-labelledby="missao-h">
+    <div class="wrap grid grid--top fill">
+      <div class="span-7">
+        <div class="section-head">
+          <h2 id="missao-h">Missão e princípios</h2>
+          <p>Promover o software livre e os comuns digitais com pesquisa aplicada, e formar jovens, mulheres e grupos sub-representados para liderar a tecnologia no Brasil.</p>
         </div>
-    </section>
-
-    <div class="wave-divider wave-2">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320" preserveAspectRatio="none">
-            <path fill="#F7F7F7" fill-opacity="1"
-                d="M0,128L30,138.7C60,149,120,171,180,202.7C240,235,300,277,360,277.3C420,277,480,235,540,213.3C600,192,660,192,720,165.3C780,139,840,85,900,101.3C960,117,1020,203,1080,234.7C1140,267,1200,245,1260,208C1320,171,1380,117,1410,90.7L1440,64L1440,320L1410,320C1380,320,1320,320,1200,320C1120,320,1040,320,960,320C880,320,800,320,720,320C640,320,560,320,480,320C400,320,320,320,240,320C160,320,80,320,40,320L0,320Z">
-            </path>
-        </svg>
+        <ul class="rows rows--compact">
+          <li><span class="rows__name">Conhecimento aberto<small>Acesso livre ao código, aos dados e ao conhecimento científico.</small></span></li>
+          <li><span class="rows__name">Inclusão e diversidade<small>Espaço para vozes sub-representadas na tecnologia.</small></span></li>
+          <li><span class="rows__name">Colaboração<small>Construção coletiva, dentro e fora da academia.</small></span></li>
+          <li><span class="rows__name">Transparência e ética<small>Processos, decisões e resultados abertos.</small></span></li>
+          <li><span class="rows__name">Inovação com propósito<small>Soluções para desafios sociais reais.</small></span></li>
+          <li><span class="rows__name">Compromisso social<small>O impacto na comunidade no centro do trabalho.</small></span></li>
+        </ul>
+      </div>
+      <figure class="split-photo span-5 start-8" data-moment="picture-develops" style="--pos: 50% 40%"><img src="{{ base_url }}/assets/img/nossa-missao.png" alt="Equipe comemorando com os braços para cima na frente do laboratório" width="2880" height="2252" loading="lazy"></figure>
     </div>
+  </section>
 
-    <section class="sobre-contact" id="contato">
-        <div class="container">
-            <div class="row">
-                <div class="col-12">
-                    <h2 class="contact-title">Coordenação</h2>
-                </div>
-            </div>
-            <div class="row justify-content-start align-items-center g-0 contact-row">
-                <div class="col-lg-auto col-md-auto col-12 contact-foto-wrapper">
-                    <div class="contact-foto">
-                        <img src="{{ base_url }}/assets/img/Equipe/Rocha Carla.png"
-                            alt="Carla Rocha, coordenadora do Lab Livre" loading="lazy">
-                    </div>
-                </div>
-                <div class="col-lg-6 col-md-8 col-12 contact-wrapper">
-                    <div class="contact-list">
-                        <div class="contact-item">
-                            <span class="contact-icon" aria-hidden="true">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M4 6L12 12L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                    <rect x="4" y="4" width="16" height="16" rx="2" stroke="currentColor" stroke-width="2"/>
-                                </svg>
-                            </span>
-                            <span class="contact-text">Coordenadora: Carla Rocha</span>
-                        </div>
-                        <div class="contact-item">
-                            <span class="contact-icon" aria-hidden="true">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M4 6L12 12L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                    <rect x="4" y="4" width="16" height="16" rx="2" stroke="currentColor" stroke-width="2"/>
-                                </svg>
-                            </span>
-                            <span class="contact-text">email: caguia&#114;@unb.br</span>
-                        </div>
-                        <div class="contact-item">
-                            <span class="contact-icon" aria-hidden="true">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M12 21C12 21 5 14.4183 5 9C5 6.23858 7.23858 4 10 4C11.3807 4 12.6307 4.52678 13.5355 5.46447C14.4404 6.40215 15 7.67392 15 9C15 14.4183 8 21 8 21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                    <circle cx="12" cy="9" r="2" fill="currentColor"/>
-                                </svg>
-                            </span>
-                            <span class="contact-text">Universidade de Brasília - Campus Gama</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
+  <section class="section g2" id="equipe" aria-labelledby="equipe-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="equipe-h">Equipe</h2>
+          <p>{{ equipe | length }} pessoas entre professores, estudantes de graduação e pós-graduação, pesquisadores colaboradores e startups parceiras.</p>
         </div>
-    </section>
-
-    <section class="team-section" id="time">
-        <div class="container">
-            <div class="row justify-content-start g-0">
-                <div class="col-lg-8 col-md-8 col-12 team-content-wrapper">
-                    <h2 class="team-title">Nosso time</h2>
-                    <p class="team-subtitle">
-                        Somos uma comunidade diversa e multidisciplinar que reúne professores pesquisadores,
-                        estudantes de graduação e pós-graduação, pesquisadores colaboradores e startups parceiras.
-                        Nossa força está na pluralidade de perfis e experiências.
-                    </p>
-                </div>
-            </div>
+        <div class="wall" role="list" aria-label="Retratos da equipe">
+          {% for pessoa in equipe %}<img role="listitem" src="{{ base_url }}/{{ pessoa.foto }}" alt="{{ pessoa.nome }}" title="{{ pessoa.nome }}" width="240" height="240" loading="lazy">{% endfor %}
         </div>
-        <div class="team-marquee-wrapper">
-            <div class="team-marquee marquee-top">
-                <div class="team-track">
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Eric Silveira.jpg" alt="Membro da equipe" class="team-img-top"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/foto_atualizada - Davi Vieira.jpg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Mateus castro.jpg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Foto_paulo - Paulo Gonçalves Lima.jpg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Arthur Alves Melo.jpg" alt="Membro da equipe" class="team-img-top"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Gusmão.jpg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Foto - Vinicius Ribeiro.jpg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/FOTO PROF - Cibelly Lourenço.jpg" alt="Membro da equipe" class="team-img-top"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/foto_profissa_fundo_branco - Tiago.jpeg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Gabriela Alves.jpeg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Gabriel Zaranza.jpg" alt="Membro da equipe" class="team-img-top"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Giovanni Giampauli.jpeg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Guilherme Fernandes.jpg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Gustavo Henrique.jpeg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/20251001_112638 - Geovane Freitas.jpg" alt="Membro da equipe" class="team-img-top"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/3x4 - Maria Clara Guimarães.jpg" alt="Membro da equipe" class="team-img-top"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/5109780115008195351 - Paulo Tada (Jack).jpg" alt="Membro da equipe" class="team-img-top"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/a - Arthur.jpeg" alt="Membro da equipe" class="team-img-top"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Artur Ricardo.jpeg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Breno Yuri.jpg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Caetano - Caetano Santos Lúcio.jpg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Captura de Tela 2024-12-29 às 13.58.51 - Kizia Fonseca.png" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Carolina Barbosa.jpg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Daniela soares.jpg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Clara Alvares Barbosa.jpg" alt="Membro da equipe" class="team-img-top"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Eduardo Nunes.jpg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Gustavo Martins.jpeg" alt="Membro da equipe" class="team-img-top"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Hannan Hunny.png" alt="Membro da equipe" class="team-img-top"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Heitor Msb.jpg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Hugo Rocha.jpg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Ana Carolina Costa César.jpg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/IMG_20240527_150901 - Lais Soares.jpg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Caio Rocha.png" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/IMG_8126 3 - Lucas Guimarães.jpg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Isaque Alves.jpg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/João Henrique Egewarth.jpg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/João Pedro Nóbrega Fernandes.jpg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Juan Ricarte.jpeg" alt="Membro da equipe" class="team-img-top"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Juliana Petrocchi.jpg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Larissa Gomes.png" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Leo.jpg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Leonardo Moreno.jpg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Lucca Meds.jpg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Luiza Davison.jpg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Maicon Mares.jpg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Marcus Martins.jpg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Maria Eduarda.jpg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Marina Alves.jpeg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Mateus Cavalcante de Sousa.jpeg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Miguel Arthur.jpg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/myfoto - Flavio Vieira.jpg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Perfil-Foto - Gabriel Ferreira.jpg" alt="Membro da equipe" class="team-img-top"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/perfil - Luiza Maluf.jpg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/photo_2025-02-10_10-26-22 - Bruna Pinos.jpg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Renan Girão.jpg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Rocha Carla.png" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Rodolfo Cabral Neves.jpeg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Suzane Alves Duarte.jpg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Thalita Quelita.jpeg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Victor Silva.jpg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Vitor Borges.jpg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Vitória Ferrari.jpg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/WhatsApp Image 2025-03-22 at 17.50.49 - Leonardo Gonçalves Machado.jpeg" alt="Membro da equipe" class="team-img-top"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Will Bernardo.jpeg" alt="Membro da equipe"></div>
-                </div>
-            </div>
-            <div class="team-marquee marquee-bottom">
-                <div class="team-track">
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Mateus Cavalcante de Sousa.jpeg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Miguel Arthur.jpg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/myfoto - Flavio Vieira.jpg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Perfil-Foto - Gabriel Ferreira.jpg" alt="Membro da equipe" class="team-img-top"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/perfil - Luiza Maluf.jpg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/20251001_112638 - Geovane Freitas.jpg" alt="Membro da equipe" class="team-img-top"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/3x4 - Maria Clara Guimarães.jpg" alt="Membro da equipe" class="team-img-top"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/5109780115008195351 - Paulo Tada (Jack).jpg" alt="Membro da equipe" class="team-img-top"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/a - Arthur.jpeg" alt="Membro da equipe" class="team-img-top"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Artur Ricardo.jpeg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Breno Yuri.jpg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Caetano - Caetano Santos Lúcio.jpg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Captura de Tela 2024-12-29 às 13.58.51 - Kizia Fonseca.png" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Carolina Barbosa.jpg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Daniela soares.jpg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Clara Alvares Barbosa.jpg" alt="Membro da equipe" class="team-img-top"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Eduardo Nunes.jpg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Maicon Mares.jpg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Marcus Martins.jpg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Maria Eduarda.jpg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Marina Alves.jpeg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Giovanni Giampauli.jpeg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Rocha Carla.png" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Guilherme Fernandes.jpg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Gustavo Henrique.jpeg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Gustavo Martins.jpeg" alt="Membro da equipe" class="team-img-top"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Hannan Hunny.png" alt="Membro da equipe" class="team-img-top"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Heitor Msb.jpg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Hugo Rocha.jpg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/photo_2025-02-10_10-26-22 - Bruna Pinos.jpg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Renan Girão.jpg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Eric Silveira.jpg" alt="Membro da equipe" class="team-img-top"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/foto_atualizada - Davi Vieira.jpg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Mateus castro.jpg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Foto_paulo - Paulo Gonçalves Lima.jpg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Arthur Alves Melo.jpg" alt="Membro da equipe" class="team-img-top"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Gusmão.jpg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Foto - Vinicius Ribeiro.jpg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/FOTO PROF - Cibelly Lourenço.jpg" alt="Membro da equipe" class="team-img-top"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/foto_profissa_fundo_branco - Tiago.jpeg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Gabriela Alves.jpeg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Gabriel Zaranza.jpg" alt="Membro da equipe" class="team-img-top"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Ana Carolina Costa César.jpg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/IMG_20240527_150901 - Lais Soares.jpg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Caio Rocha.png" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/IMG_8126 3 - Lucas Guimarães.jpg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Isaque Alves.jpg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/João Henrique Egewarth.jpg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/João Pedro Nóbrega Fernandes.jpg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Juan Ricarte.jpeg" alt="Membro da equipe" class="team-img-top"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Juliana Petrocchi.jpg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Larissa Gomes.png" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Leo.jpg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Leonardo Moreno.jpg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Lucca Meds.jpg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Luiza Davison.jpg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Rodolfo Cabral Neves.jpeg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Suzane Alves Duarte.jpg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Thalita Quelita.jpeg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Victor Silva.jpg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Vitor Borges.jpg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Vitória Ferrari.jpg" alt="Membro da equipe"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/WhatsApp Image 2025-03-22 at 17.50.49 - Leonardo Gonçalves Machado.jpeg" alt="Membro da equipe" class="team-img-top"></div>
-                    <div class="team-card"><img src="{{ base_url }}/assets/img/Equipe/Will Bernardo.jpeg" alt="Membro da equipe"></div>
-                </div>
-            </div>
+      </div>
+      <div class="grid grid--top fill coord">
+        <div class="coord__text span-7 stack-4">
+          <p class="t-label muted">Coordenação</p>
+          <h3>Carla Rocha</h3>
+          <p>Professora da FCTE/UnB e doutora em processamento de imagens. Coordena o laboratório e é o contato para novas parcerias.</p>
+          <p><a class="link" href="mailto:caguiar@unb.br">caguiar@unb.br</a></p>
+          <p>Campus Gama, Universidade de Brasília</p>
+          <p><a class="link" href="https://scholar.google.com.br/citations?user=_y8XHnAAAAAJ&amp;hl=pt-BR" rel="noopener">Perfil no Google Acadêmico</a></p>
         </div>
-    </section>
-
-    <div class="wave-divider wave-4">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320" preserveAspectRatio="none">
-            <path fill="#FFFFFF" fill-opacity="1"
-                d="M0,128L30,138.7C60,149,120,171,180,202.7C240,235,300,277,360,277.3C420,277,480,235,540,213.3C600,192,660,192,720,165.3C780,139,840,85,900,101.3C960,117,1020,203,1080,234.7C1140,267,1200,245,1260,208C1320,171,1380,117,1410,90.7L1440,64L1440,320L1410,320C1380,320,1320,320,1200,320C1120,320,1040,320,960,320,880,320,800,320,720,320C640,320,560,320,480,320C400,320,320,320,240,320C160,320,80,320,40,320L0,320Z">
-            </path>
-        </svg>
+        <img class="coord__img span-4 start-9" src="{{ base_url }}/assets/img/Equipe/Rocha Carla.png" alt="Carla Rocha" width="400" height="500" loading="lazy">
+      </div>
     </div>
+  </section>
 
-    <section class="parceiros-section" id="parceiros">
-        <div class="container">
-            <div class="row">
-                <div class="col-12">
-                    <div class="parceiros-title-wrapper">
-                        <h2 class="parceiros-title">Parceiros</h2>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Universidades -->
-            <div class="row parceiros-category-row">
-                <div class="col-12">
-                    <h3 class="parceiros-category-title">Universidades</h3>
-                </div>
-            </div>
-            <div class="row parceiros-logos-row">
-                <div class="col-lg-4 col-md-4 col-sm-6 col-6 parceiro-logo-col">
-                    <a href="https://www.unb.br/" target="_blank">
-                        <div class="parceiro-logo-wrapper">
-                            <img src="{{ base_url }}/assets/img/parceiros/UnB.png" alt="UnB" class="parceiro-logo" loading="lazy">
-                        </div>
-                    </a>
-                </div>
-                <div class="col-lg-4 col-md-4 col-sm-6 col-6 parceiro-logo-col">
-                    <a href="https://ufpa.br/" target="_blank">
-                        <div class="parceiro-logo-wrapper">
-                            <img src="{{ base_url }}/assets/img/parceiros/ufpa.png" alt="UFPA" class="parceiro-logo" loading="lazy">
-                        </div>
-                    </a>
-                </div>
-                <div class="col-lg-4 col-md-4 col-sm-6 col-6 parceiro-logo-col">
-                    <a href="https://www.upm.es/" target="_blank">
-                        <div class="parceiro-logo-wrapper">
-                            <img src="{{ base_url }}/assets/img/parceiros/politecnica.png" alt="Universidad Politécnica de Madrid" class="parceiro-logo" loading="lazy">
-                        </div>
-                    </a>
-                </div>
-            </div>
-
-            <!-- Setor Público -->
-            <div class="row parceiros-category-row">
-                <div class="col-12">
-                    <h3 class="parceiros-category-title">Setor Público</h3>
-                </div>
-            </div>
-            <div class="row parceiros-logos-row">
-                <div class="col-lg-4 col-md-4 col-sm-6 col-6 parceiro-logo-col">
-                    <a href="https://www.gov.br/mec/pt-br" target="_blank">
-                        <div class="parceiro-logo-wrapper">
-                            <img src="{{ base_url }}/assets/img/parceiros/educacao.png" alt="Ministério da Educação" class="parceiro-logo" loading="lazy">
-                        </div>
-                    </a>
-                </div>
-                <div class="col-lg-4 col-md-4 col-sm-6 col-6 parceiro-logo-col">
-                    <a href="https://www.gov.br/igualdaderacial/pt-br" target="_blank">
-                        <div class="parceiro-logo-wrapper">
-                            <img src="{{ base_url }}/assets/img/parceiros/igualdaderacial.png" alt="Ministério da Igualdade Racial" class="parceiro-logo" loading="lazy">
-                        </div>
-                    </a>
-                </div>
-                <div class="col-lg-4 col-md-4 col-sm-6 col-6 parceiro-logo-col">
-                    <a href="https://www.gov.br/cidades/pt-br" target="_blank">
-                        <div class="parceiro-logo-wrapper">
-                            <img src="{{ base_url }}/assets/img/parceiros/cidades.png" alt="Ministério das Cidades" class="parceiro-logo" loading="lazy">
-                        </div>
-                    </a>
-                </div>
-                <div class="col-lg-4 col-md-4 col-sm-6 col-6 parceiro-logo-col">
-                    <a href="https://dataprev.gov.br/" target="_blank">
-                        <div class="parceiro-logo-wrapper">
-                            <img src="{{ base_url }}/assets/img/parceiros/dataprev.png" alt="DATAPREV" class="parceiro-logo" loading="lazy">
-                        </div>
-                    </a>
-                </div>
-                <div class="col-lg-4 col-md-4 col-sm-6 col-6 parceiro-logo-col">
-                    <a href="https://www.fap.df.gov.br/" target="_blank">
-                        <div class="parceiro-logo-wrapper">
-                            <img src="{{ base_url }}/assets/img/parceiros/fapdf.png" alt="fapdf" class="parceiro-logo" loading="lazy">
-                        </div>
-                    </a>
-                </div>
-                <div class="col-lg-4 col-md-4 col-sm-6 col-6 parceiro-logo-col">
-                    <a href="https://www.ipea.gov.br/" target="_blank">
-                        <div class="parceiro-logo-wrapper">
-                            <img src="{{ base_url }}/assets/img/parceiros/Ipea.png" alt="IPEA" class="parceiro-logo" loading="lazy">
-                        </div>
-                    </a>
-                </div>
-            </div>
-
-            <!-- Organização da Sociedade Civil -->
-            <div class="row parceiros-category-row">
-                <div class="col-12">
-                    <h3 class="parceiros-category-title">Organização da Sociedade Civil</h3>
-                </div>
-            </div>
-            <div class="row parceiros-logos-row">
-                <div class="col-lg-4 col-md-4 col-sm-6 col-6 parceiro-logo-col">
-                    <a href="https://cidadedemocratica.org.br/" target="_blank">
-                        <div class="parceiro-logo-wrapper">
-                            <img src="{{ base_url }}/assets/img/parceiros/cidadedemocratica.png" alt="Instituto Cidade Democrática" class="parceiro-logo" loading="lazy">
-                        </div>
-                    </a>
-                </div>
-                <div class="col-lg-4 col-md-4 col-sm-6 col-6 parceiro-logo-col">
-                    <a href="https://brisabr.com.br/" target="_blank">
-                        <div class="parceiro-logo-wrapper">
-                            <img src="{{ base_url }}/assets/img/parceiros/brisa.png" alt="BRISA" class="parceiro-logo" loading="lazy">
-                        </div>
-                    </a>
-                </div>
-                <div class="col-lg-4 col-md-4 col-sm-6 col-6 parceiro-logo-col">
-                    <a href="https://eldorado.org.br/" target="_blank">
-                        <div class="parceiro-logo-wrapper">
-                            <img src="{{ base_url }}/assets/img/parceiros/eldorado.png" alt="ELDORADO" class="parceiro-logo" loading="lazy">
-                        </div>
-                    </a>
-                </div>
-            </div>
-
-            <!-- Setor Privado -->
-            <div class="row parceiros-category-row">
-                <div class="col-12">
-                    <h3 class="parceiros-category-title">Setor Privado</h3>
-                </div>
-            </div>
-            <div class="row parceiros-logos-row">
-                <div class="col-lg-4 col-md-4 col-sm-6 col-6 parceiro-logo-col">
-                    <a href="https://www.bosch.com.br/" target="_blank">
-                        <div class="parceiro-logo-wrapper">
-                            <img src="{{ base_url }}/assets/img/parceiros/bosch.png" alt="BOSCH" class="parceiro-logo" loading="lazy">
-                        </div>
-                    </a>
-                </div>
-            </div>
-
-            <!-- Comunidades de Software Livre -->
-            <div class="row parceiros-category-row">
-                <div class="col-12">
-                    <h3 class="parceiros-category-title">Comunidades de Software Livre</h3>
-                </div>
-            </div>
-            <div class="row parceiros-logos-row">
-                <div class="col-lg-4 col-md-4 col-sm-6 col-6 parceiro-logo-col">
-                    <a href="https://decidim.org/" target="_blank">
-                        <div class="parceiro-logo-wrapper">
-                            <img src="{{ base_url }}/assets/img/parceiros/decidim.png" alt="decidim" class="parceiro-logo" loading="lazy">
-                        </div>
-                    </a>
-                </div>
-                <div class="col-lg-4 col-md-4 col-sm-6 col-6 parceiro-logo-col">
-                    <a href="https://summerofcode.withgoogle.com/" target="_blank">
-                        <div class="parceiro-logo-wrapper">
-                            <img src="{{ base_url }}/assets/img/parceiros/summerofcode.png" alt="Google Summer of Code" class="parceiro-logo" loading="lazy">
-                        </div>
-                    </a>
-                </div>
-                <div class="col-lg-4 col-md-4 col-sm-6 col-6 parceiro-logo-col">
-                    <a href="https://gov-hub.io/" target="_blank">
-                        <div class="parceiro-logo-wrapper">
-                            <img src="{{ base_url }}/assets/img/parceiros/govhub.png" alt="Gov Hub" class="parceiro-logo" loading="lazy">
-                        </div>
-                    </a>
-                </div>
-                <div class="col-lg-4 col-md-4 col-sm-6 col-6 parceiro-logo-col">
-                    <a href="https://www.debian.org/" target="_blank">
-                        <div class="parceiro-logo-wrapper">
-                            <img src="{{ base_url }}/assets/img/parceiros/debian.png" alt="debian" class="parceiro-logo" loading="lazy">
-                        </div>
-                    </a>
-                </div>
-                <div class="col-lg-4 col-md-4 col-sm-6 col-6 parceiro-logo-col">
-                    <a href="https://noosfero.org/" target="_blank">
-                        <div class="parceiro-logo-wrapper">
-                            <img src="{{ base_url }}/assets/img/parceiros/noosfero.png" alt="Noosfero" class="parceiro-logo" loading="lazy">
-                        </div>
-                    </a>
-                </div>
-                <div class="col-lg-4 col-md-4 col-sm-6 col-6 parceiro-logo-col">
-                    <a href="https://sobre.ejparticipe.org/" target="_blank">
-                        <div class="parceiro-logo-wrapper">
-                            <img src="{{ base_url }}/assets/img/parceiros/ej.png" alt="EJ" class="parceiro-logo" loading="lazy">
-                        </div>
-                    </a>
-                </div>
-            </div>
+  <section class="section" id="parceiros" style="--hm: 2" aria-labelledby="parceiros-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="parceiros-h">Parceiros</h2>
+        <p>Instituições com quem o laboratório já fez pesquisa, formou estudantes ou publicou software.</p>
+      </div>
+      <div class="partners">
+        {% for g in parceiros %}
+        <div>
+          <h3>{{ g.grupo }}</h3>
+          <ul>
+            {% for p in g.itens %}<li><a href="{{ p.url }}" rel="noopener" aria-label="{{ p.nome }}"><img src="{{ base_url }}/assets/img/parceiros/{{ p.logo }}" alt="{{ p.nome }}" loading="lazy"></a></li>{% endfor %}
+          </ul>
         </div>
-    </section>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
 
-    <section class="publicacoes-section" id="publicacoes">
-        <div class="container">
-            <div class="row">
-                <div class="col-12">
-                    <h2 class="publicacoes-title">Principais publicações</h2>
-                    <p class="publicacoes-nota">Número de citações segundo o Google Acadêmico em julho de 2026.</p>
-                </div>
-            </div>
-
-            <div class="row">
-                <div class="col-12">
-                    <ul class="publicacoes-lista">
-                        <li class="publicacao-item">
-                            <div class="publicacao-citacoes">
-                                <span class="publicacao-citacoes-numero">852</span>
-                                <span class="publicacao-citacoes-label">citações</span>
-                            </div>
-                            <div class="publicacao-info">
-                                <h3 class="publicacao-titulo">
-                                    <a href="https://scholar.google.com.br/citations?view_op=view_citation&hl=pt-BR&user=LnO5njYAAAAJ&citation_for_view=LnO5njYAAAAJ:LkGwnXOMwfcC" target="_blank" rel="noopener">A survey of DevOps concepts and challenges</a>
-                                </h3>
-                                <p class="publicacao-autores">Leite, L.; Rocha, C.; Kon, F.; Milojicic, D.; Meirelles, P.</p>
-                                <p class="publicacao-veiculo">ACM Computing Surveys (CSUR) &middot; 2019</p>
-                            </div>
-                        </li>
-                        <li class="publicacao-item">
-                            <div class="publicacao-citacoes">
-                                <span class="publicacao-citacoes-numero">75</span>
-                                <span class="publicacao-citacoes-label">citações</span>
-                            </div>
-                            <div class="publicacao-info">
-                                <h3 class="publicacao-titulo">
-                                    <a href="https://scholar.google.com.br/citations?view_op=view_citation&hl=pt-BR&user=LnO5njYAAAAJ&citation_for_view=LnO5njYAAAAJ:dhFuZR0502QC" target="_blank" rel="noopener">Training software engineers using open-source software: the students' perspective</a>
-                                </h3>
-                                <p class="publicacao-autores">Pinto, G.; Ferreira, C.; Souza, C.; Steinmacher, I.; Meirelles, P.</p>
-                                <p class="publicacao-veiculo">ICSE-SEET &middot; International Conference on Software Engineering: Software Engineering Education and Training &middot; 2019</p>
-                            </div>
-                        </li>
-                        <li class="publicacao-item">
-                            <div class="publicacao-citacoes">
-                                <span class="publicacao-citacoes-numero">55</span>
-                                <span class="publicacao-citacoes-label">citações</span>
-                            </div>
-                            <div class="publicacao-info">
-                                <h3 class="publicacao-titulo">
-                                    <a href="https://scholar.google.com.br/citations?view_op=view_citation&hl=pt-BR&user=LnO5njYAAAAJ&citation_for_view=LnO5njYAAAAJ:vV6vV6tmYwMC" target="_blank" rel="noopener">The organization of software teams in the quest for continuous delivery: A grounded theory approach</a>
-                                </h3>
-                                <p class="publicacao-autores">Leite, L.; Pinto, G.; Kon, F.; Meirelles, P.</p>
-                                <p class="publicacao-veiculo">Information and Software Technology &middot; 2021</p>
-                            </div>
-                        </li>
-                        <li class="publicacao-item">
-                            <div class="publicacao-citacoes">
-                                <span class="publicacao-citacoes-numero">38</span>
-                                <span class="publicacao-citacoes-label">citações</span>
-                            </div>
-                            <div class="publicacao-info">
-                                <h3 class="publicacao-titulo">
-                                    <a href="https://scholar.google.com.br/citations?view_op=view_citation&hl=pt-BR&user=_y8XHnAAAAAJ&citation_for_view=_y8XHnAAAAAJ:WF5omc3nYNoC" target="_blank" rel="noopener">FLOSS FAQ chatbot project reuse: how to allow nonexperts to develop a chatbot</a>
-                                </h3>
-                                <p class="publicacao-autores">Lacerda, A. R. T.; Aguiar, C. S. R.</p>
-                                <p class="publicacao-veiculo">OpenSym &middot; International Symposium on Open Collaboration &middot; 2019</p>
-                            </div>
-                        </li>
-                        <li class="publicacao-item">
-                            <div class="publicacao-citacoes">
-                                <span class="publicacao-citacoes-numero">34</span>
-                                <span class="publicacao-citacoes-label">citações</span>
-                            </div>
-                            <div class="publicacao-info">
-                                <h3 class="publicacao-titulo">
-                                    <a href="https://scholar.google.com.br/citations?view_op=view_citation&hl=pt-BR&user=_y8XHnAAAAAJ&citation_for_view=_y8XHnAAAAAJ:UebtZRa9Y70C" target="_blank" rel="noopener">Qualifying software engineers undergraduates in DevOps: challenges of introducing technical and non-technical concepts in a project-oriented course</a>
-                                </h3>
-                                <p class="publicacao-autores">Alves, I.; Rocha, C.</p>
-                                <p class="publicacao-veiculo">ICSE-SEET &middot; International Conference on Software Engineering: Software Engineering Education and Training &middot; 2021</p>
-                            </div>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="row">
-                <div class="col-12">
-                    <div class="publicacoes-saibamais">
-                        <h3 class="publicacoes-saibamais-titulo">Saiba mais no Google Acadêmico</h3>
-                        <ul class="publicacoes-perfis">
-                            <li>
-                                <a href="https://scholar.google.com.br/citations?user=_y8XHnAAAAAJ&hl=pt-BR" target="_blank" rel="noopener">
-                                    <span class="perfil-nome">Carla Rocha</span>
-                                    <span class="perfil-detalhe">Universidade de Brasília</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="https://scholar.google.com.br/citations?user=LnO5njYAAAAJ&hl=pt-BR" target="_blank" rel="noopener">
-                                    <span class="perfil-nome">Paulo Meirelles</span>
-                                    <span class="perfil-detalhe">Universidade de São Paulo</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="https://scholar.google.com.br/citations?hl=pt-BR&user=6SXMxtIAAAAJ" target="_blank" rel="noopener">
-                                    <span class="perfil-nome">Renato Coral Sampaio</span>
-                                    <span class="perfil-detalhe">Universidade de Brasília</span>
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
+  <section class="section" id="artigos" style="--hm: 2" aria-labelledby="artigos-h">
+    <div class="wrap grid grid--top fill">
+      <div class="span-7">
+        <div class="section-head">
+          <h2 id="artigos-h">Artigos mais citados</h2>
+          <p class="t-small muted">Citações segundo o Google Acadêmico em julho de 2026.</p>
         </div>
-    </section>
-
-</main>
+        <ul class="rows rows--compact">
+          <li><span class="rows__name"><a href="https://scholar.google.com.br/citations?view_op=view_citation&amp;hl=pt-BR&amp;user=LnO5njYAAAAJ&amp;citation_for_view=LnO5njYAAAAJ:LkGwnXOMwfcC" rel="noopener">A survey of DevOps concepts and challenges</a><small>Leite, Rocha, Kon, Milojicic e Meirelles · ACM Computing Surveys, 2019</small></span><span class="rows__value">852 citações</span></li>
+          <li><span class="rows__name"><a href="https://scholar.google.com.br/citations?view_op=view_citation&amp;hl=pt-BR&amp;user=LnO5njYAAAAJ&amp;citation_for_view=LnO5njYAAAAJ:dhFuZR0502QC" rel="noopener">Training software engineers using open-source software: the students' perspective</a><small>Pinto, Ferreira, Souza, Steinmacher e Meirelles · ICSE-SEET, 2019</small></span><span class="rows__value">75 citações</span></li>
+          <li><span class="rows__name"><a href="https://scholar.google.com.br/citations?view_op=view_citation&amp;hl=pt-BR&amp;user=LnO5njYAAAAJ&amp;citation_for_view=LnO5njYAAAAJ:vV6vV6tmYwMC" rel="noopener">The organization of software teams in the quest for continuous delivery</a><small>Leite, Pinto, Kon e Meirelles · Information and Software Technology, 2021</small></span><span class="rows__value">55 citações</span></li>
+          <li><span class="rows__name"><a href="https://scholar.google.com.br/citations?view_op=view_citation&amp;hl=pt-BR&amp;user=_y8XHnAAAAAJ&amp;citation_for_view=_y8XHnAAAAAJ:WF5omc3nYNoC" rel="noopener">FLOSS FAQ chatbot project reuse: how to allow nonexperts to develop a chatbot</a><small>Lacerda e Aguiar · OpenSym, 2019</small></span><span class="rows__value">38 citações</span></li>
+          <li><span class="rows__name"><a href="https://scholar.google.com.br/citations?view_op=view_citation&amp;hl=pt-BR&amp;user=_y8XHnAAAAAJ&amp;citation_for_view=_y8XHnAAAAAJ:UebtZRa9Y70C" rel="noopener">Qualifying software engineers undergraduates in DevOps</a><small>Alves e Rocha · ICSE-SEET, 2021</small></span><span class="rows__value">34 citações</span></li>
+        </ul>
+      </div>
+      <div class="span-4 start-9 stack-4">
+        <h3 class="t-card">Perfis no Google Acadêmico</h3>
+        <ul class="rows">
+          <li><span class="rows__name"><a href="https://scholar.google.com.br/citations?user=_y8XHnAAAAAJ&amp;hl=pt-BR" rel="noopener">Carla Rocha</a><small>Universidade de Brasília</small></span></li>
+          <li><span class="rows__name"><a href="https://scholar.google.com.br/citations?user=LnO5njYAAAAJ&amp;hl=pt-BR" rel="noopener">Paulo Meirelles</a><small>Universidade de São Paulo</small></span></li>
+          <li><span class="rows__name"><a href="https://scholar.google.com.br/citations?hl=pt-BR&amp;user=6SXMxtIAAAAJ" rel="noopener">Renato Coral Sampaio</a><small>Universidade de Brasília</small></span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
 {% endblock %}
-

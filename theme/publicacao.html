@@ -1,64 +1,40 @@
 {% extends "main.html" %}
+{#- Página de uma publicação (docs/publications/*.md). Hero split com a capa; o texto do artigo
+    segue numa seção de altura livre (exceção à regra de uma seção por tela: o texto é do autor
+    e tem o tamanho que tiver). Ação principal da página: o link da publicação. -#}
+{%- set m = page.meta -%}
+{%- set pub_href = (m.link if m.link.startswith('http') else base_url ~ '/' ~ m.link) if m.link else '' -%}
+{%- set pub_label = m.link_text | default('Ler o artigo original') -%}
 
-{% block extrahead %}
-<link rel="stylesheet" href="{{ base_url }}/assets/publicacao/publicacao.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-{% endblock %}
+{% block page_title %}{{ m.title | default(page.title) }} · Publicações do Lab Livre{% endblock %}
+{% block page_description %}{{ m.description | default('Publicação do Lab Livre, laboratório de software livre da UnB.') }}{% endblock %}
+{% block nav_action_href %}{{ pub_href if pub_href else 'mailto:caguiar@unb.br?subject=Parceria%20com%20o%20Lab%20Livre' }}{% endblock %}
+{% block nav_action_label %}{{ pub_label if pub_href else 'Propor uma parceria' }}{% endblock %}
 
 {% block content %}
-<!-- Main Publication Content -->
-<main class="publication-container">
-    <div class="container">
-        <div class="row justify-content-center">
-            <div class="col-lg-10 col-md-12 col-12">
-                <article class="publication-card">
-        
-        <header class="publication-header">
-            {% if page.meta.image %}
-            <img src="{{ base_url }}/{{ page.meta.image }}" alt="{{ page.title }}" class="publication-image">
-            {% endif %}
-            
-            <h1 class="publication-title">{{ page.meta.title | default(page.title) }}</h1>
-            
-            <div class="publication-meta">
-                {% if page.meta.date %}
-                <div class="publication-meta-item">
-                    <i class="bi bi-calendar-event"></i>
-                    <span>{{ page.meta.date }}</span>
-                </div>
-                {% endif %}
-                
-                {% if page.meta.authors %}
-                <div class="publication-meta-item">
-                    <i class="bi bi-people"></i>
-                    <span>{{ page.meta.authors | join(', ') }}</span>
-                </div>
-                {% endif %}
-            </div>
-        </header>
-        
-        <div class="publication-content">
-            {% if page.content %}
-                {{ page.content }}
-            {% else %}
-                <p class="text-muted fst-italic text-center my-5">
-                    Este artigo não possui conteúdo de texto. 
-                    Por favor, adicione o texto em formato Markdown abaixo da seção de metadados no arquivo.
-                </p>
-            {% endif %}
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-7">
+        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>{{ m.venue | default('Publicação') }}{% if m.date %} · {{ m.date.year if m.date.year else m.date }}{% endif %}</p>
+        <h1 id="hero-h">{{ m.title | default(page.title) }}</h1>
+        {% if m.description %}<p class="hero__lead">{{ m.description }}</p>{% endif %}
+        {% if m.authors %}<p class="t-small muted">{{ m.authors | join(', ') }}</p>{% endif %}
+        <div class="btn-row">
+          {% if pub_href %}<a class="btn btn--primary" href="{{ pub_href }}" rel="noopener">{{ pub_label }}<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>{% endif %}
+          <a class="btn btn--secondary" href="{{ base_url }}/#publicacoes">Ver todas as publicações</a>
         </div>
-        
-        {% if page.meta.link %}
-        <div class="text-center mt-5 pt-4 border-top">
-            <a href="{{ page.meta.link }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary original-link-btn">
-                <i class="bi bi-box-arrow-up-right"></i> Ler Artigo Original
-            </a>
-        </div>
-        {% endif %}
-        
-                </article>
-            </div>
-        </div>
-    </div>
-</main>
+      </div>
+      {% if m.image %}
+      <figure class="pub-cover span-4 start-9">
+        <img src="{{ base_url }}/{{ m.image }}" alt="{% if m.type == 'ebook' %}Capa{% else %}Imagem{% endif %} da publicação {{ m.title | default(page.title) }}" fetchpriority="high">
+      </figure>
+      {% endif %}
+    </div></div>
+  </section>
+
+  {% if page.content %}
+  <section class="section section--article" aria-label="Resumo da publicação">
+    <div class="wrap"><div class="article">{{ page.content }}</div></div>
+  </section>
+  {% endif %}
 {% endblock %}

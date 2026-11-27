@@ -10,3 +10,7 @@ site/
 # OS / Editor
 .DS_Store
 .vscode/
+
+# taste-skill (checagens locais)
+.taste-skill/
+shots/

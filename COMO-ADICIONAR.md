@@ -65,8 +65,7 @@ partner: "Secretaria Nacional de Participação Social"
 
 ### Referência no template:
 - **Arquivo:** `theme/home.html`
-- **Linhas:** 8-59
-- **Loop:** `{% for proj in projects %}` (linha 21)
+- **Loop:** `{% for proj in projects %}`
 
 ---
 
@@ -104,7 +103,8 @@ Aqui começa a escrita de **todo o seu artigo** utilizando a flexibilidade do *M
 |-------|-------------|-----------|--------------------------|
 | `title` | Sim | Título da publicação | Card (`home.html`) e título do artigo (`publicacao.html`) |
 | `date` | Sim | Data (formato: YYYY-MM-DD) | Card (formatado) e subtítulo do artigo (`publicacao.html`) |
-| `link` | Sim | URL da publicação original | Botão "Ler Artigo Original" no rodapé da página |
+| `link` | Sim | URL da publicação original, ou caminho de um arquivo hospedado no site (ex.: `assets/pdf/arquivo.pdf`, com o arquivo em `theme/assets/pdf/`) | Botão no rodapé da página |
+| `link_text` | Não | Texto do botão (padrão: "Ler Artigo Original") | Botão no rodapé da página e no destaque da Home |
 | `template`| Recomendado | Usar `publicacao.html` | Informa que ao clicar no item ele abre o artigo formatado |
 | `description` | Sim | Descrição da publicação | Resumo no card da Home |
 | `order` | Não | Ordem de exibição | Usado pelo plugin para ordenar |
@@ -112,6 +112,27 @@ Aqui começa a escrita de **todo o seu artigo** utilizando a flexibilidade do *M
 | `type` | Não | `"ebook"`, mostra animação especial | Animação do Card na Home |
 | `venue` | Não | Nome do evento/revista (em negrito) | Card da Home |
 | `authors` | Não | Lista de autores | Subtítulo do artigo (`publicacao.html`) |
+| `featured` | Não | `true` coloca a publicação em destaque na Home, logo abaixo do hero | Seção de destaque (`home.html`) |
+| `featured_label` | Não | Selo do destaque (padrão: "Em destaque") | Seção de destaque |
+| `featured_stats` | Não | Até 3 números do destaque, cada um com `value` e `label` | Seção de destaque |
+
+> Projetos, linhas de pesquisa e programas de formação aceitam também um campo `summary` (uma linha curta). A Home mostra o `summary` quando existe e o `description` quando não existe, para cada seção caber em uma tela.
+
+### Publicação em destaque na Home
+
+Marque `featured: true` para a publicação aparecer numa faixa escura logo depois do hero, com a capa, o resumo, os números e os botões. Para tirar do destaque, apague a linha ou troque para `false`. Exemplo (`docs/publications/2026-boletim-exercito-do-lula.md`):
+
+```yaml
+featured: true
+featured_label: "Nova publicação"
+featured_stats:
+  - value: "619"
+    label: "conteúdos com “Exército do Lula” no título"
+  - value: "57"
+    label: "portais jornalísticos publicaram sobre o canal"
+```
+
+A faixa aparece logo depois do hero da Home (`theme/home.html`), em fundo escuro.
 
 ### Exemplo completo:
 
@@ -137,8 +158,7 @@ Aqui você pode usar a sintaxe **Markdown** para desenvolver ou sumarizar os pon
 
 ### Referência no template:
 - **Arquivo:** `theme/home.html`
-- **Linhas:** 142-208
-- **Loop:** `{% for pub in publications %}` (linha 152)
+- **Loop:** `{% for pub in publications %}`
 
 ---
 
@@ -179,8 +199,7 @@ description: "Estudo e aplicação de práticas, estruturas de times que integra
 
 ### Referência no template:
 - **Arquivo:** `theme/home.html`
-- **Linhas:** 112-131
-- **Loop:** `{% for item in treinamentos %}` (linha 120)
+- **Loop:** `{% for item in treinamentos %}`
 
 ---
 
@@ -255,8 +274,7 @@ links:
 
 ### Referência no template:
 - **Arquivo:** `theme/home.html`
-- **Linhas:** 69-110
-- **Loop:** `{% for item in capacitacao %}` (linha 78)
+- **Loop:** `{% for item in capacitacao %}`
 
 ---
 

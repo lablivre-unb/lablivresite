@@ -9,7 +9,7 @@ Site oficial do **Lab Livre** — laboratório de competência em software livre
 ## Tecnologias
 
 - **[MkDocs](https://www.mkdocs.org/)** — gerador de site estático
-- **Tema customizado** — templates Jinja2 em `theme/` com Bootstrap 5 e Swiper.js
+- **Tema customizado** — templates Jinja2 em `theme/` sobre o kit da [taste-skill](https://github.com/leonxlnx/taste-skill) (`theme/assets/taste/`, MIT), com a identidade visual do Lab Livre em `theme/assets/site.css`
 - **Plugin customizado** — coleta metadados dos arquivos `.md` e injeta nas páginas automaticamente
 - **GitHub Actions** — deploy contínuo para GitHub Pages a cada push na `main`
 
@@ -107,6 +107,8 @@ venue: "Nome do evento/revista"             # opcional
 authors:                                    # opcional
   - "Autor 1"
   - "Autor 2"
+link_text: "Baixar o PDF"                   # opcional: texto do botão
+featured: true                              # opcional: destaque na Home, abaixo do hero
 template: publicacao.html
 ---
 

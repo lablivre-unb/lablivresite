@@ -23,17 +23,6 @@ plugins:
         - name: treinamentos
           path: treinamentos/
 
-extra_css:
-  - assets/navbar.css
-  - assets/footer.css
-  - assets/home/home.css
-  - assets/home/hero-carousel.css
-  
-extra_javascript:
-  - assets/navbar.js
-  - assets/home/home.js
-  - assets/home/hero-carousel.js
-
 watch:
   - theme
   - plugins

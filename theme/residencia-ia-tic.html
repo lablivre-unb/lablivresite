@@ -1,217 +1,113 @@
 {% extends "main.html" %}
+{#- Residência em IA. Plano em telas (1440x900), taste-skill:
+    1 hero split (arte oficial do programa) · 2 o programa (momento word-highlight) ·
+    3 o que oferece (lista + foto) · 4 quem pode participar e seleção (lista + etapas + foto) ·
+    5-6 perguntas (FAQ aberto) · 7 rodapé com fechamento (contato da Residência).
+    Ação principal desta página: escrever para a equipe da Residência (inscrições encerradas). -#}
+{%- set ria_href = 'mailto:residencia-ia@eldorado.org.br?subject=Resid%C3%AAncia%20em%20IA' -%}
+{%- set ria_label = 'Escrever para a Residência' -%}
 
-{% block extrahead %}
-<link rel="stylesheet" href="{{ base_url }}/assets/residencia-ia-tic/residencia-ia-tic.css">
+{% block page_title %}Residência em IA em Brasília: formação gratuita com bolsa no Campus Gama{% endblock %}
+{% block page_description %}Oito meses de formação presencial em IA, machine learning e dados na UnB, gratuita e com bolsa auxílio, com o Instituto Eldorado.{% endblock %}
+{% block nav_action_href %}{{ ria_href }}{% endblock %}
+{% block nav_action_label %}{{ ria_label }}{% endblock %}
+
+{% block moments_head %}
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="{{ base_url }}/assets/taste/moments/moments.js">
+<link rel="modulepreload" href="{{ base_url }}/assets/taste/moments/lib.js">
+<link rel="modulepreload" href="{{ base_url }}/assets/taste/moments/word-highlight/moment.js">
 {% endblock %}
 
 {% block content %}
-<main class="ria-page">
-
-    <!-- Hero: imagem de cabeçalho -->
-    <section class="ria-hero">
-        <img src="{{ base_url }}/assets/img/header_residencia_tic.jpeg" alt="Residência em IA Brasília" class="ria-hero-img">
-    </section>
-
-    <!-- Texto principal -->
-    <section class="ria-intro">
-        <div class="container">
-            <div class="row justify-content-center">
-                <div class="col-lg-8 col-12">
-                    <h1 class="ria-title">Residência em IA Brasília</h1>
-                    <p class="ria-lead">Faça parte da nova geração de profissionais de IA!</p>
-                    <p class="ria-text">
-                        A Residência em IA é o programa de formação presencial e prática que vai aprofundar seus conhecimentos em
-                        Inteligência Artificial, Machine Learning e Análise de Dados para elevar a sua carreira em tech!
-                    </p>
-                    <p class="ria-text">
-                        O projeto Residência em IA é realizado pelo Instituto ELDORADO em parceria com a Universidade de Brasília (UnB),
-                        parte integrante do PBIA (Programa Brasileiro de Inteligência Artificial) do Ministério da Ciência, Tecnologia e
-                        Inovação, e coordenado pela Softex.
-                    </p>
-                    <p class="ria-text">
-                        Aqui, você aprende fazendo e ainda conta com apoio de mentores especialistas na aplicação dos conhecimentos em
-                        projetos reais.
-                    </p>
-
-                    <!-- Aviso: inscrições encerradas -->
-                    <div class="ria-cta-wrapper">
-                        <div class="ria-aviso-encerrado">
-                            <p class="ria-aviso-titulo">Inscrições encerradas</p>
-                            <p class="ria-aviso-texto">
-                                O período de inscrições desta turma foi finalizado. Acompanhe nossos canais para
-                                ficar por dentro das próximas oportunidades.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Inscrições da turma de 2026 encerradas</p>
+        <h1 id="hero-h">Residência em IA em Brasília</h1>
+        <p class="hero__lead">Oito meses de formação presencial em inteligência artificial, machine learning e análise de dados no Campus Gama da UnB, gratuita e com bolsa auxílio.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="{{ ria_href }}">{{ ria_label }}<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="btn btn--secondary" href="#perguntas">Ver as perguntas</a>
         </div>
-    </section>
+      </div>
+      <div class="hero__media span-6 start-7">
+        <img src="{{ base_url }}/assets/img/baner_residencia-ia.png" alt="Arte da Residência Tecnológica: Formação Avançada em Inteligência Artificial, com colagem de cérebro, mão robótica e circuito" width="2900" height="1610" style="--ly-pos: 50% 40%; object-fit: contain; background: #fff" fetchpriority="high">
+      </div>
+    </div></div>
+  </section>
 
-    <!-- Destaques -->
-    <section class="ria-highlights-section">
-        <div class="container">
-            <div class="row g-3 justify-content-center">
-                <div class="col-lg-3 col-md-6 col-6">
-                    <div class="ria-highlight-card">
-                        <span class="ria-highlight-icon">💰</span>
-                        <p class="ria-highlight-label">100% <strong>GRATUITA</strong> e com <strong>BOLSA AUXÍLIO</strong></p>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-6 col-6">
-                    <div class="ria-highlight-card">
-                        <span class="ria-highlight-icon">🗓️</span>
-                        <p class="ria-highlight-label"><strong>8 meses</strong> de aprendizado prático</p>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-6 col-6">
-                    <div class="ria-highlight-card">
-                        <span class="ria-highlight-icon">📍</span>
-                        <p class="ria-highlight-label"><strong>Presencial</strong> em Brasília (DF)</p>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-6 col-6">
-                    <div class="ria-highlight-card">
-                        <span class="ria-highlight-icon">🎯</span>
-                        <p class="ria-highlight-label"><strong>150 vagas</strong> disponíveis</p>
-                    </div>
-                </div>
-            </div>
+  <section class="section statement" id="programa" data-moment="word-highlight" aria-label="O programa">
+    <div class="wrap">
+      <p class="t-label">O programa</p>
+      <p class="mo-wh__text">A Residência em IA é do Instituto Eldorado com a UnB, faz parte do Programa Brasileiro de Inteligência Artificial do MCTI e é coordenada pela Softex. Aqui você aprende <strong>fazendo</strong>, com mentores, em projetos reais.</p>
+    </div>
+  </section>
+
+  <section class="section" id="oferta" aria-labelledby="oferta-h">
+    <div class="wrap grid grid--top fill">
+      <div class="span-7">
+        <div class="section-head">
+          <h2 id="oferta-h">O que a residência oferece</h2>
         </div>
-    </section>
+        <ul class="rows">
+          <li><span class="rows__name">Custo<small>Todos os selecionados recebem bolsa auxílio.</small></span><span class="rows__value">Gratuita</span></li>
+          <li><span class="rows__name">Duração<small>Aprendizado prático em projetos reais.</small></span><span class="rows__value">8 meses</span></li>
+          <li><span class="rows__name">Aulas<small>Presenciais, três vezes por semana, no Campus Gama da UnB.</small></span><span class="rows__value">Brasília (DF)</span></li>
+          <li><span class="rows__name">Turmas<small>Turma 1: segunda, quarta e sexta. Turma 2: terça, quinta e sexta.</small></span><span class="rows__value">2 turmas</span></li>
+          <li><span class="rows__name">Vagas<small>Para quem estuda ou já se formou em qualquer instituição de ensino superior.</small></span><span class="rows__value">150</span></li>
+          <li><span class="rows__name">Certificado<small>Certificado de extensão da UnB e do Instituto Eldorado ao concluir.</small></span><span class="rows__value">Incluído</span></li>
+        </ul>
+      </div>
+      <figure class="split-photo span-5 start-8" style="--pos: 60% 50%"><img src="{{ base_url }}/assets/img/nossos-principios.png" alt="Estudante programando em um notebook ligado a um monitor, numa bancada do laboratório" width="2880" height="2268" loading="lazy"></figure>
+    </div>
+  </section>
 
-    <!-- Cards: Requisitos e Como participar -->
-    <section class="ria-cards-section">
-        <div class="container">
-            <div class="row g-4">
-
-                <!-- Para participar -->
-                <div class="col-lg-6 col-12">
-                    <div class="ria-card">
-                        <h2 class="ria-card-title">Para participar você precisa:</h2>
-                        <ul class="ria-checklist">
-                            <li>✅ Ter concluído ou estar matriculado em curso superior</li>
-                            <li>✅ Ter disponibilidade para aulas presenciais 3x por semana em Brasília (DF) no campus GAMA</li>
-                        </ul>
-                        <p class="ria-card-subtitle">✅ Requisitos:</p>
-                        <ul class="ria-req-list">
-                            <li>Noções básicas de Python</li>
-                            <li>Inteligência Artificial (clássica e generativa)</li>
-                            <li>Noções básicas de manipulação de dados</li>
-                            <li>Fundamentos de matemática (cálculo e álgebra linear)</li>
-                            <li>Fundamentos de estatística (probabilidade e interpretação de dados)</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- Como participar -->
-                <div class="col-lg-6 col-12">
-                    <div class="ria-card">
-                        <h2 class="ria-card-title">Como faço para participar?</h2>
-                        <div class="ria-steps">
-                            <div class="ria-step">
-                                <span class="ria-step-num">1</span>
-                                <p>Realizar a inscrição via formulário online até <strong>29/06</strong></p>
-                            </div>
-                            <div class="ria-step">
-                                <span class="ria-step-num">2</span>
-                                <p>Fazer a prova de seleção online</p>
-                            </div>
-                            <div class="ria-step">
-                                <span class="ria-step-num">3</span>
-                                <p>Participar da entrevista</p>
-                            </div>
-                        </div>
-                        <p class="ria-timeline-note">
-                            Divulgação dos resultados em julho e início das aulas presenciais em agosto de 2026.
-                        </p>
-                        <p class="ria-email-note">
-                            ✉️ Você será avisado(a) sobre cada etapa por e-mail, então fique de olho na sua caixa de entrada!
-                        </p>
-                    </div>
-                </div>
-
-            </div>
+  <section class="section" id="selecao" aria-labelledby="selecao-h">
+    <div class="wrap grid grid--top fill">
+      <div class="span-7">
+        <div class="section-head">
+          <h2 id="selecao-h">Quem pode participar e como foi a seleção</h2>
+          <p>Pedimos noções de Python e de manipulação de dados, IA clássica e generativa, cálculo, álgebra linear, probabilidade e estatística.</p>
         </div>
-    </section>
+        <ol class="steps">
+          <li><p><b>Inscrição</b> pelo formulário online, até 29/06/2026.</p></li>
+          <li><p><b>Prova online</b> de fundamentos de IA, matemática, estatística, Python e dados.</p></li>
+          <li><p><b>Entrevista</b> e, quando preciso, outras avaliações da comissão.</p></li>
+        </ol>
+        <p class="t-small muted" style="margin-top: var(--s-6)">Resultados em julho e início das aulas em agosto de 2026. Cada etapa foi avisada por e-mail.</p>
+      </div>
+      <figure class="split-photo span-5 start-8" style="--pos: 50% 50%"><img src="{{ base_url }}/assets/img/historia/historia-2024.jpg" alt="Estudantes e professores reunidos diante de cartazes de uma dinâmica de trabalho" width="1600" height="900" loading="lazy"></figure>
+    </div>
+  </section>
 
-    <!-- Turmas -->
-    <section class="ria-turmas-section">
-        <div class="container">
-            <h2 class="ria-section-title">Turmas disponíveis</h2>
-            <div class="row g-4 justify-content-center">
-                <div class="col-lg-4 col-md-6 col-12">
-                    <div class="ria-turma-card">
-                        <span class="ria-turma-badge">TURMA 1</span>
-                        <p class="ria-turma-days">Segundas, quartas e sexta-feiras</p>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6 col-12">
-                    <div class="ria-turma-card">
-                        <span class="ria-turma-badge">TURMA 2</span>
-                        <p class="ria-turma-days">Terças, quintas e sexta-feiras</p>
-                    </div>
-                </div>
-            </div>
+  <section class="section" id="perguntas" aria-labelledby="perguntas-h">
+    <div class="wrap grid grid--top">
+      <div class="span-4">
+        <div class="section-head">
+          <h2 id="perguntas-h">Perguntas frequentes</h2>
         </div>
-    </section>
+      </div>
+      <div class="faq span-8 start-5">
+        <div class="faq__item"><h3>É preciso pagar para participar?</h3><p>Não. A residência é gratuita do começo ao fim, e todos os selecionados recebem bolsa auxílio.</p></div>
+        <div class="faq__item"><h3>As aulas são online ou presenciais?</h3><p>Presenciais, em Brasília (DF), no Campus Gama da UnB.</p></div>
+        <div class="faq__item"><h3>Preciso estudar na UnB?</h3><p>Não. Vale curso superior concluído ou em andamento em qualquer instituição.</p></div>
+        <div class="faq__item"><h3>Como foi a seleção?</h3><p>Em três etapas eliminatórias: análise do perfil no formulário (formação, conhecimentos, experiência e disponibilidade), prova online de conhecimentos técnicos e uma etapa final com avaliações complementares quando necessário. A classificação somou a pontuação das etapas.</p></div>
+        <div class="faq__item"><h3>Tem certificado?</h3><p>Sim. Quem conclui recebe certificado ao fim do programa.</p></div>
+      </div>
+    </div>
+  </section>
+{% endblock %}
 
-    <!-- FAQ -->
-    <section class="ria-faq-section">
-        <div class="container">
-            <h2 class="ria-section-title">Dúvidas frequentes</h2>
-            <div class="row justify-content-center">
-                <div class="col-lg-8 col-12">
-                    <div class="ria-faq-list">
-
-                        <div class="ria-faq-item">
-                            <p class="ria-faq-q">É preciso pagar para participar?</p>
-                            <p class="ria-faq-a">Não! A Residência em IA é totalmente gratuita, do começo ao fim, e os selecionados receberão bolsa auxílio para apoiar os estudos.</p>
-                        </div>
-
-                        <div class="ria-faq-item">
-                            <p class="ria-faq-q">A Residência é online ou presencial?</p>
-                            <p class="ria-faq-a">As aulas são presenciais em Brasília (DF), no campus GAMA.</p>
-                        </div>
-
-                        <div class="ria-faq-item">
-                            <p class="ria-faq-q">É obrigatório ser estudante da Universidade de Brasília (UnB) ou pode ser outra instituição de ensino superior?</p>
-                            <p class="ria-faq-a">Não precisa ser estudante da Universidade de Brasília.</p>
-                        </div>
-
-                        <div class="ria-faq-item">
-                            <p class="ria-faq-q">Todos os estudantes terão bolsa auxílio?</p>
-                            <p class="ria-faq-a">Sim! Todos os selecionados receberão bolsa auxílio.</p>
-                        </div>
-
-                        <div class="ria-faq-item">
-                            <p class="ria-faq-q">Qual é o total de vagas?</p>
-                            <p class="ria-faq-a">São 150 vagas ao todo.</p>
-                        </div>
-
-                        <div class="ria-faq-item">
-                            <p class="ria-faq-q">Quais são os critérios de seleção?</p>
-                            <p class="ria-faq-a">As etapas são eliminatórias. A Etapa 1 consiste na avaliação do perfil do candidato, com base nas informações fornecidas no formulário de inscrição. Nessa fase, são considerados critérios de aderência ao programa, como formação acadêmica, conhecimentos prévios em tecnologia e em linguagens relacionadas ao conteúdo do curso, experiência na área e disponibilidade para participação nas atividades presenciais.</p>
-                            <p class="ria-faq-a">A Etapa 2 consiste em uma prova online para avaliação de conhecimentos técnicos, abrangendo fundamentos de Inteligência Artificial, fundamentos de matemática e estatística, noções básicas de Python e manipulação de dados.</p>
-                            <p class="ria-faq-a">A Etapa 3 corresponde à fase final do processo seletivo. Nesta etapa, a comissão de seleção poderá realizar procedimentos complementares de avaliação, quando necessário, para subsidiar a classificação dos candidatos.</p>
-                            <p class="ria-faq-a">A seleção final será realizada com base na pontuação acumulada ao longo das diferentes etapas do processo seletivo.</p>
-                        </div>
-
-                        <div class="ria-faq-item">
-                            <p class="ria-faq-q">Tem certificado?</p>
-                            <p class="ria-faq-a">Sim! Os concluintes receberão certificação ao final do programa.</p>
-                        </div>
-
-                    </div>
-
-                    <p class="ria-contact-note">
-                        ✍🏼 Em caso de dúvidas, entre em contato com a gente pelo e-mail
-                        <a href="mailto:residencia-ia@eldorado.org.br" class="ria-email-link">residencia-ia@eldorado.org.br</a>
-                    </p>
-                </div>
-            </div>
+{% block close %}
+    <div class="closing__cta close--photo">
+      <div class="section-head--split">
+        <div>
+          <h2 id="close-h">Dúvidas sobre a Residência em IA</h2>
+          <p class="t-lead">A equipe do Instituto Eldorado responde no e-mail residencia-ia@eldorado.org.br.</p>
         </div>
-    </section>
-
-</main>
+        <a class="btn btn--primary" href="{{ ria_href }}">{{ ria_label }}<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <div class="close__media"><img src="{{ base_url }}/assets/img/historia/historia-2026.jpg" alt="Equipe do Lab Livre reunida na entrada do laboratório, com os braços para cima" width="1600" height="1200" loading="lazy" style="object-position: 50% 45%"></div>
+    </div>
 {% endblock %}

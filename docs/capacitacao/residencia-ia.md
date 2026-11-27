@@ -13,4 +13,5 @@ highlights:
   - "🏅 Certificado de extensão UnB e ELDORADO"
   - "📍 Presencial na UnB (Campus Gama)"
   - "⏳ Inscrições em 15/06"
+summary: "Oito meses de formação presencial em IA, machine learning e dados, gratuita e com bolsa."
 ---

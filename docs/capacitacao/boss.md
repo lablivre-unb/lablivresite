@@ -9,4 +9,5 @@ links:
     url: "https://noticias.unb.br/112-extensao-e-comunidade/4949-programa-de-tecnologia-voltado-para-a-inclusao-de-grupos-sub-representados-ganha-premio-internacional"
   - text: "Saiba mais →"
     url: "https://github.com/BOSS-BigOpenSourceSibling/BigSibling/blob/main/gnome_challenge/phase3/BOSS%20-%20final%20final.pdf"
+summary: "Mentoria para pessoas de grupos sub-representados entrarem em projetos de software livre."
 ---

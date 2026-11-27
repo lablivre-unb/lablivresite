@@ -1,209 +1,179 @@
 {% extends "main.html" %}
+{#- Home. Plano em telas (1440x900), taste-skill:
+    1 hero photo (lab2025) · 2 destaque, faixa escura (publicações com featured: true) ·
+    3 projetos (linhas com logos + foto) · 4 princípio (momento word-highlight) ·
+    5-6 como trabalhamos (momento pinned-chapters, 2 telas) · 7 linhas de pesquisa (lista + foto) ·
+    8 formação (três programas) · 9 publicações (lista com capa que troca) · 10 rodapé com fechamento. -#}
+
+{% block page_title %}Lab Livre: laboratório de software livre da UnB{% endblock %}
+
+{% block moments_head %}
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="{{ base_url }}/assets/taste/moments/moments.js">
+<link rel="modulepreload" href="{{ base_url }}/assets/taste/moments/lib.js">
+<link rel="modulepreload" href="{{ base_url }}/assets/taste/moments/word-highlight/moment.js">
+<link rel="modulepreload" href="{{ base_url }}/assets/taste/moments/pinned-chapters/moment.js">
+{% endblock %}
 
 {% block content %}
-<!-- Render the content from index.md (Hero, Projects, etc) -->
-{{ page.content }}
+{%- set partner_href = 'mailto:caguiar@unb.br?subject=Parceria%20com%20o%20Lab%20Livre' -%}
+{%- set featured_pubs = publications | selectattr('featured') | list -%}
 
-
-<!-- Dynamic Projects Section -->
-<section class="projects-section" id="projetos">
-    <div class="container">
-        <div class="row">
-            <div class="col-12">
-                <h2 class="projects-title">Projetos de Pesquisa</h2>
-            </div>
+  <section class="hero hero--photo" data-enter data-calm="left" aria-labelledby="hero-h">
+    <img class="hero__bg" src="{{ base_url }}/assets/img/lab2025.jpg" alt="Sala do Lab Livre cheia de estudantes e professores aplaudindo entre as bancadas de computadores" width="2400" height="1600" style="--ly-pos: 70% 55%; --ly-pos-phone: 62% 60%" fetchpriority="high">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__text">
+        <h1 id="hero-h">Lab de software livre da UnB</h1>
+        <p class="hero__lead">Professores e estudantes da FCTE criam software aberto com governos, empresas e sociedade civil. No Campus Gama desde 2012.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="{{ partner_href }}">Propor uma parceria<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="btn btn--secondary" href="#projetos">Ver os projetos</a>
         </div>
-        <div class="row">
-            <div class="col-12">
-                <div class="projects-carousel-wrapper">
-                    <div class="swiper projects-carousel">
-                        <div class="swiper-wrapper">
-                            {% for proj in projects %}
-                            <div class="swiper-slide">
-                                <div class="project-card-front">
-                                    <div class="project-image-placeholder">
-                                        {% if proj.text_logo %}
-                                        <span class="project-text-logo">{{ proj.text_logo }}</span>
-                                        {% else %}
-                                        <img src="{{ base_url }}/{{ proj.image }}" alt="{{ proj.title }}"
-                                            class="project-logo">
-                                        {% endif %}
-                                    </div>
-                                    <div class="project-content">
-                                        <h3 class="project-title">{{ proj.title }}</h3>
-                                        <p class="project-description">{{ proj.description }}</p>
+      </div>
+    </div></div>
+  </section>
 
-                                        {% if proj.financing %}
-                                        <p class="project-financing"><strong>Financiamento:</strong> {{ proj.financing
-                                            }}</p>
-                                        {% endif %}
-
-                                        {% if proj.partner %}
-                                        <p class="project-financing"><strong>Parceiro:</strong> {{ proj.partner }}</p>
-                                        {% endif %}
-
-                                        <a href="{{ proj.link }}" target="_blank" class="project-link">Saiba mais →</a>
-                                    </div>
-                                </div>
-                            </div>
-                            {% endfor %}
-                        </div>
-                    </div>
-                    <div class="swiper-pagination"></div>
-                    <div class="swiper-button-prev"></div>
-                    <div class="swiper-button-next"></div>
-                </div>
-            </div>
+  {#- Destaque: publicações com `featured: true` no frontmatter (docs/publications/*.md) -#}
+  {% for pub in featured_pubs %}
+  {%- set pub_href = pub.link if (pub.link and pub.link.startswith('http')) else base_url ~ '/' ~ pub.link -%}
+  <section class="section ground-inverse featured"{% if loop.first %} id="destaque"{% endif %} aria-labelledby="destaque-h-{{ loop.index }}">
+    <div class="wrap grid grid--top fill">
+      <div class="span-7">
+        <div class="section-head">
+          <p class="t-label">{{ pub.featured_label | default('Em destaque') }}{% if pub.date_formatted %} · {{ pub.date_formatted }}{% endif %}</p>
+          <h2 id="destaque-h-{{ loop.index }}">{{ pub.title }}</h2>
+          <p>{{ pub.description }}{% if pub.venue %} <span class="muted">{{ pub.venue }}.</span>{% endif %}</p>
         </div>
+        {% if pub.featured_stats %}
+        <dl class="stats">
+          {% for stat in pub.featured_stats %}
+          <div><dt class="t-small">{{ stat.label }}</dt><dd class="t-stat">{{ stat.value }}</dd></div>
+          {% endfor %}
+        </dl>
+        {% endif %}
+        <div class="btn-row">
+          {% if pub.link %}<a class="btn btn--secondary" href="{{ pub_href }}" rel="noopener">{{ pub.link_text | default('Ler a publicação') }}</a>{% endif %}
+          <a class="link" href="{{ base_url }}/{{ pub.url }}">Ler o resumo e a ficha técnica</a>
+        </div>
+      </div>
+      <figure class="featured__cover span-4 start-9">
+        <a href="{{ base_url }}/{{ pub.url }}" aria-label="Resumo de {{ pub.title }}"><img src="{{ base_url }}/{{ pub.image }}" alt="Capa do boletim: {{ pub.title }}" width="900" height="1275" loading="lazy"></a>
+      </figure>
     </div>
-</section>
+  </section>
+  {% endfor %}
 
-<div class="wave-divider wave-1" id="capacitacao">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320" preserveAspectRatio="none">
-        <path fill="#FFFFFF" fill-opacity="1"
-            d="M0,128L40,144C80,160,160,192,240,197.3C320,203,400,181,480,197.3C560,213,640,267,720,256C800,245,880,171,960,144C1040,117,1120,139,1200,170.7C1280,203,1360,245,1400,266.7L1440,288L1440,320L1400,320C1360,320,1280,320,1200,320C1120,320,1040,320,960,320C880,320,800,320,720,320C640,320,560,320,480,320C400,320,320,320,240,320C160,320,80,320,40,320L0,320Z">
-        </path>
-    </svg>
-</div>
-
-<section class="capacitacao-section">
-    <div class="container">
-        <!-- Capacitacao Content -->
-        <div class="row">
-            <div class="col-12">
-                <h2 class="capacitacao-title">Capacitação</h2>
-            </div>
+  <section class="section" id="projetos" aria-labelledby="projetos-h">
+    <div class="wrap grid grid--top fill">
+      <div class="span-7">
+        <div class="section-head">
+          <h2 id="projetos-h">Projetos com o setor público</h2>
+          <p>Cada projeto é pesquisa aplicada com um parceiro de fora da universidade, e o software que sai dele é livre.</p>
         </div>
-        <div class="row g-4">
-            {% for item in capacitacao %}
-            <div class="col-md-6 col-12">
-                <div class="capacitacao-card">
-                    <div class="capacitacao-logo-wrapper">
-                        <img src="{{ base_url }}/{{ item.image }}" alt="{{ item.title }}"
-                            class="capacitacao-logo {{ item.image_class if item.image_class else '' }}">
-                    </div>
-                    <div class="capacitacao-card-body">
-                        <h3 class="capacitacao-card-title">{{ item.title }}</h3>
-                        <p class="capacitacao-card-description">
-                            {{ item.description }}
-                        </p>
-
-                        {% if item.financing %}
-                        <p class="capacitacao-financing"><strong>Financiamento:</strong> {{ item.financing }}</p>
-                        {% endif %}
-
-                        {% if item.links %}
-                        <div class="capacitacao-links">
-                            {% for link in item.links %}
-                            <a href="{{ link.url }}" target="_blank" class="capacitacao-link">{{ link.text }}</a>
-                            {% endfor %}
-                        </div>
-                        {% elif item.link %}
-                        <a href="{{ item.link }}" target="_blank" class="capacitacao-link">Saiba mais →</a>
-                        {% endif %}
-                    </div>
-                </div>
-            </div>
-            {% endfor %}
-        </div>
+        <ul class="rows rows--logo">
+          {% for proj in projects %}
+          <li>
+            <span class="rows__logo">{% if proj.text_logo %}<span class="rows__wordmark">{{ proj.text_logo }}</span>{% else %}<img src="{{ base_url }}/{{ proj.image }}" alt="" loading="lazy">{% endif %}</span>
+            <span class="rows__name"><a href="{{ proj.link }}" rel="noopener">{{ proj.title }}</a>{% if proj.financing or proj.partner %}<small>{% if proj.financing %}Financiamento: {{ proj.financing }}{% endif %}{% if proj.financing and proj.partner %} · {% endif %}{% if proj.partner %}Parceria: {{ proj.partner }}{% endif %}</small>{% endif %}</span>
+            <p>{{ proj.summary | default(proj.description) }}</p>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+      <figure class="split-photo span-5 start-8" style="--pos: 50% 40%"><img src="{{ base_url }}/assets/img/historia/historia-2023-brasil-participativo.jpg" alt="Equipe do projeto Brasil Participativo reunida em frente ao mural do laboratório" width="1600" height="838" loading="lazy"></figure>
     </div>
-</section>
+  </section>
 
-<section class="training-section" id="treinamentos">
-    <div class="container">
-        <div class="row">
-            <div class="col-12">
-                <h2 class="training-title">Linhas de Pesquisa</h2>
-            </div>
-        </div>
-        <div class="row training-row-custom g-4">
-            {% for item in treinamentos %}
-            <div class="col-md-6 col-12">
-                <div class="training-card">
-                    <h3 class="training-card-title">{{ item.title }}</h3>
-                    <p class="training-card-description">
-                        {{ item.description }}
-                    </p>
-                </div>
-            </div>
-            {% endfor %}
-        </div>
+  <section class="section statement" id="principio" data-moment="word-highlight" aria-label="Princípio do laboratório">
+    <div class="wrap">
+      <p class="t-label">O princípio do laboratório</p>
+      <p class="mo-wh__text">Se a universidade é pública e a pesquisa é paga com dinheiro público, os resultados têm de ser <strong>abertos</strong>: código livre, artigos científicos e relatórios escritos para quem não é da área.</p>
     </div>
-</section>
+  </section>
 
-<div class="wave-divider wave-2" id="publicacoes">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320" preserveAspectRatio="none">
-        <path fill="#FFFFFF" fill-opacity="1"
-            d="M0,128L40,144C80,160,160,192,240,197.3C320,203,400,181,480,197.3C560,213,640,267,720,256C800,245,880,171,960,144C1040,117,1120,139,1200,170.7C1280,203,1360,245,1400,266.7L1440,288L1440,320L1400,320C1360,320,1280,320,1200,320C1120,320,1040,320,960,320C880,320,800,320,720,320C640,320,560,320,480,320C400,320,320,320,240,320C160,320,80,320,40,320L0,320Z">
-        </path>
-    </svg>
-</div>
-
-<!-- Dynamic Publications Section -->
-{% if publications %}
-<section class="news-section">
-    <div class="container">
-        <div class="row">
-            <div class="col-12">
-                <h2 class="news-title">Publicações</h2>
-            </div>
-        </div>
-        <div class="row g-4" id="publications-container">
-            {% for pub in publications %}
-            <div class="col-md-4 col-sm-6 col-12 {% if loop.index0 >= 3 %}publicacao-card-hidden{% endif %}">
-                <a href="{{ base_url }}/{{ pub.url }}" class="news-card-link">
-                    <div class="news-card">
-                        <div class="news-card-header">
-                            <div class="news-card-icon {% if pub.type == 'ebook' %}news-card-icon-book{% endif %}">
-                                {% if pub.type == 'ebook' %}
-                                <!-- Double image structure for Ebooks to enable animation -->
-                                {% if pub.image %}
-                                <img src="{{ base_url }}/{{ pub.image }}" alt="Publicação"
-                                    class="book-image book-image-1">
-                                <img src="{{ base_url }}/{{ pub.image }}" alt="Publicação"
-                                    class="book-image book-image-2">
-                                {% else %}
-                                <img src="{{ base_url }}/assets/img/publications/book.png" alt="Publicação"
-                                    class="book-image book-image-1">
-                                <img src="{{ base_url }}/assets/img/publications/book.png" alt="Publicação"
-                                    class="book-image book-image-2">
-                                {% endif %}
-                                {% else %}
-                                <!-- Regular single image for other publications -->
-                                {% if pub.image %}
-                                <img src="{{ base_url }}/{{ pub.image }}" alt="Publicação">
-                                {% else %}
-                                <img src="{{ base_url }}/assets/img/publications/book.png" alt="Publicação">
-                                {% endif %}
-                                {% endif %}
-                            </div>
-                        </div>
-                        <div class="news-card-body">
-                            <p class="news-card-date">{{ pub.date_formatted if pub.date_formatted else '' }}</p>
-                            <h3 class="news-card-title">{{ pub.title }}</h3>
-                            <p class="news-card-description">
-                                {% if pub.venue %}<strong>{{ pub.venue }}</strong><br>{% endif %}
-                                {{ pub.description if pub.description else 'Clique para acessar.' }}
-                            </p>
-                            <div class="news-card-arrow">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
-                                    xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2"
-                                        stroke-linecap="round" stroke-linejoin="round" />
-                                </svg>
-                            </div>
-                        </div>
-                    </div>
-                </a>
-            </div>
-            {% endfor %}
-        </div>
-        <div class="row">
-            <div class="col-12 text-center">
-                <button class="news-view-more-btn" id="publicacao-view-more-btn">Ver mais</button>
-            </div>
-        </div>
+  <section class="section" id="metodo" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="metodo-h">
+    <div class="wrap mo-pc__grid">
+      <div class="mo-pc__text">
+        <h2 id="metodo-h">Como um projeto anda no laboratório</h2>
+        <ol class="mo-pc__steps">
+          <li class="mo-pc__step">
+            <h3>Professores lideram a pesquisa com o parceiro</h3>
+            <p>O projeto nasce de um problema real de um órgão público, de uma empresa ou de uma organização civil, e vira pergunta de pesquisa.</p>
+            <figure class="mo-pc__visual"><img src="{{ base_url }}/assets/img/historia/historia-2023-presidencia.jpg" alt="Equipe do laboratório na Presidência da República, em 2023" width="1600" height="1267"></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Estudantes bolsistas constroem o software</h3>
+            <p>Pesquisadores de graduação desenvolvem o projeto com apoio de pesquisadores colaboradores e aprendem fazendo, já dentro da carreira científica.</p>
+            <figure class="mo-pc__visual"><img src="{{ base_url }}/assets/img/historia/historia-2017.jpg" alt="Estudantes nas bancadas de computadores do laboratório, em 2017" width="1600" height="585"></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>O código e os resultados saem em aberto</h3>
+            <p>O software fica livre para quem quiser usar, e o que o projeto aprendeu vira artigo, relatório técnico ou e-book.</p>
+            <figure class="mo-pc__visual"><img src="{{ base_url }}/assets/img/historia/historia-2024.jpg" alt="Equipe reunida diante de cartazes de uma dinâmica de trabalho, em 2024" width="1600" height="900"></figure>
+          </li>
+        </ol>
+      </div>
+      <div class="mo-pc__visuals frame"></div>
     </div>
-</section>
-{% endif %}
+  </section>
+
+  <section class="section" id="linhas" aria-labelledby="linhas-h">
+    <div class="wrap grid grid--top fill">
+      <div class="span-7">
+        <div class="section-head">
+          <h2 id="linhas-h">Sete linhas de pesquisa</h2>
+        </div>
+        <ul class="rows">
+          {% for item in treinamentos %}
+          <li><span class="rows__name">{{ item.title }}<small>{{ item.summary | default(item.description) }}</small></span></li>
+          {% endfor %}
+        </ul>
+      </div>
+      <figure class="split-photo span-5 start-8" style="--pos: 60% 50%"><img src="{{ base_url }}/assets/img/nossos-principios.png" alt="Estudante programando em um notebook ligado a um monitor, numa bancada do laboratório" width="2880" height="2268" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="section" id="formacao" aria-labelledby="formacao-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="formacao-h">Programas de formação</h2>
+        <p>Turmas com bolsa e mentoria, em parceria com empresas e institutos de tecnologia.</p>
+      </div>
+      <div class="grid">
+        {% for item in capacitacao %}
+        {%- set item_href = (item.links[0].url if item.links else item.link) -%}
+        {%- set item_href = item_href if (item_href and (item_href.startswith('http') or item_href.startswith('mailto'))) else base_url ~ item_href -%}
+        <a class="tile span-4" href="{{ item_href }}"{% if item_href.startswith('http') %} rel="noopener"{% endif %}>
+          <div class="tile__media tile__media--logo"><img src="{{ base_url }}/{{ item.image }}" alt="" loading="lazy"></div>
+          <div class="tile__head"><h3>{{ item.title }}</h3></div>
+          <p>{{ item.summary | default(item.description) }}</p>
+          {% if item.financing %}<p class="tile__facts">{{ item.financing }}</p>{% endif %}
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="publicacoes" aria-labelledby="publicacoes-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="publicacoes-h">Publicações</h2>
+      </div>
+      <div class="grid grid--top fill" data-peek>
+        <ul class="rows rows--compact span-7">
+          {% for pub in publications %}
+          <li data-peek-to="pub-{{ loop.index }}" tabindex="0">
+            <span class="rows__name"><a href="{{ base_url }}/{{ pub.url }}">{{ pub.title }}</a><small>{{ pub.venue | default(pub.date_formatted) }}</small></span>
+            <span class="rows__value t-small muted">{{ pub.date.year if pub.date and pub.date.year else '' }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+        <div class="frame frame--photo frame--fill peek-cover span-5 start-8">
+          {% for pub in publications %}
+          <img class="frame__img" data-peek-for="pub-{{ loop.index }}" src="{{ base_url }}/{{ pub.image | default('assets/img/publications/book.png') }}" alt="Imagem da publicação {{ pub.title }}" loading="lazy"{% if not loop.first %} hidden{% endif %}>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </section>
 {% endblock %}
