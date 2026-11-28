@@ -1,0 +1,39 @@
+{% extends "main.html" %}
+{#- Página de um parceiro (docs/parceiros/*.md e docs/en/partners/*.md): a natureza da parceria.
+    Hero split com o logo; o texto segue numa seção de altura livre, como nas publicações.
+    Campos: title, grupo (Sociedade civil, Setor público...), description (uma frase sobre a
+    parceria), site, site_text, logo (arquivo em assets/img/parceiros/), lang, translation;
+    kicker troca a linha de cima (numa página de um grupo, como a das startups). -#}
+{%- set m = page.meta -%}
+{%- set sobre = base_url ~ ('/en/about/' if en else '/sobre/') ~ '#parceiros' -%}
+{%- set site_label = m.site_text | default(('Visit ' ~ m.title ~ "'s site") if en else ('Site do ' ~ m.title)) -%}
+
+{% block page_title %}{{ m.title | default(page.title) }} · {{ 'Lab Livre partners' if en else 'Parceiros do Lab Livre' }}{% endblock %}
+{% block page_description %}{{ m.description | default('Lab Livre partner.' if en else 'Parceiro do Lab Livre, laboratório de software livre da UnB.') }}{% endblock %}
+
+{% block content %}
+  <section class="hero hero--split hero--pub" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-7">
+        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>{% if m.kicker %}{{ m.kicker }}{% else %}{{ 'Partner' if en else 'Parceiro' }}{% if m.grupo %} · {{ m.grupo }}{% endif %}{% endif %}</p>
+        <h1 id="hero-h">{{ m.title | default(page.title) }}</h1>
+        {% if m.description %}<p class="hero__lead">{{ m.description }}</p>{% endif %}
+        <div class="btn-row">
+          {% if m.site %}<a class="btn btn--primary" href="{{ m.site }}" rel="noopener">{{ site_label }}<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>{% endif %}
+          <a class="btn btn--secondary" href="{{ sobre }}">{{ 'See all partners' if en else 'Ver todos os parceiros' }}</a>
+        </div>
+      </div>
+      {% if m.logo %}
+      <figure class="partner-logo span-4 start-9">
+        <img src="{{ base_url }}/assets/img/parceiros/{{ m.logo }}" alt="{{ ('Logo of ' if en else 'Logo do ') ~ (m.title | default(page.title)) }}" fetchpriority="high">
+      </figure>
+      {% endif %}
+    </div></div>
+  </section>
+
+  {% if page.content %}
+  <section class="section section--article" aria-label="{{ 'About the partnership' if en else 'Sobre a parceria' }}">
+    <div class="wrap"><div class="article">{{ page.content }}</div></div>
+  </section>
+  {% endif %}
+{% endblock %}

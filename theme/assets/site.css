@@ -112,8 +112,8 @@
 .partners { display: grid; gap: 0; }
 .partners > div { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter, 24px); align-items: center;
   padding-block: var(--s-3); border-bottom: 1px solid var(--line); }
-.partners > div > h3 { grid-column: span 3; font: 500 var(--t-body)/1.4 var(--font-text); }
-.partners > div > ul { grid-column: 4 / -1; display: flex; flex-wrap: wrap; gap: var(--s-4) var(--s-7); align-items: center; }
+.partners > div > h3 { grid-column: span 2; font: 500 var(--t-body)/1.4 var(--font-text); }
+.partners > div > ul { grid-column: 3 / -1; display: flex; flex-wrap: wrap; gap: var(--s-4) var(--s-6); align-items: center; }
 .partners img { width: auto; height: 44px; max-width: 150px; object-fit: contain; }
 .partners a { display: inline-flex; border-radius: var(--r-sm); }
 /* parceiro sem logo (ou que pediu para não usar o logo): o nome, na altura dos logos */
@@ -183,6 +183,15 @@ main > .section.section--list { height: auto; min-height: 100svh; padding-bottom
 
 /* formação: logos e artes dos programas, inteiros, sobre a superfície */
 .tile__media--logo > img { object-fit: contain; padding: var(--s-6); }
+
+/* --------------------------------------------------- página de um parceiro: o logo num painel claro */
+.partner-logo { margin: 0; justify-self: end; align-self: center; width: 100%; max-width: 410px; aspect-ratio: 4 / 3; display: grid; place-items: center;
+  padding: var(--s-8); background: var(--surface); border-radius: var(--r-md); }
+.partner-logo img { width: auto; height: auto; max-width: 100%; max-height: 160px; object-fit: contain; }
+@media (max-width: 1023px) {
+  .partner-logo { justify-self: start; max-width: 320px; aspect-ratio: auto; padding: var(--s-6); margin-top: var(--s-6); }
+  .partner-logo img { max-height: 96px; }
+}
 
 /* ---------------------------------------------------------------- alturas por largura
    Seções cuja divisão não empilha (1024 a 1279) ou que empilham (640 a 1023, até 639)
