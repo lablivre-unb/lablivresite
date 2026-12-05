@@ -77,6 +77,10 @@
 .rows__name a { color: inherit; text-decoration: none; }
 .rows__name a:hover { color: var(--action); }
 .rows .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-small); }
+/* tipo de financiamento de cada projeto (TED, ACT, termo de outorga, edital): etiquetas depois do nome */
+.fund-tags { display: inline-flex; flex-wrap: wrap; gap: var(--s-1); margin-left: var(--s-2); vertical-align: 2px; }
+.fund-tag { display: inline-flex; align-items: center; height: 20px; padding: 0 var(--s-2); border-radius: 999px; white-space: nowrap;
+  background: color-mix(in oklab, var(--action) 12%, transparent); color: var(--action); font: 500 12px/1 var(--font-text); letter-spacing: .02em; }
 @media (max-width: 639px) {
   .rows--logo > li { grid-template-columns: 72px minmax(0, 1fr); }
   .rows--logo > li > .rows__logo { width: 72px; height: 52px; }
@@ -282,3 +286,34 @@ main > .section.section--list { height: auto; min-height: 100svh; padding-bottom
 .pesquisa > p:not(.t-small) { max-width: 60ch; }
 .pesquisa__actions { display: flex; gap: var(--s-6); flex-wrap: wrap; }
 @media (max-width: 1023px) { .pesquisas { grid-template-columns: 1fr; } }
+
+/* ================================================================ espaçamento vertical do site
+   O kit dá a cada seção exatamente uma ou duas telas. Com conteúdo mais curto que isso, sobravam
+   faixas em branco de 150 a 700px entre as seções. Aqui cada seção tem a altura do conteúdo, com o
+   mesmo respiro em cima e embaixo (--sec-pad). Ficam de fora o hero da Home e do Sobre (a primeira
+   tela, com a foto) e os momentos de rolagem que precisam de altura para funcionar: os capítulos
+   fixos da Home ao vivo e os capítulos com foto do Sobre. */
+:root { --sec-pad: 96px; }
+@media (max-width: 1023px) { :root { --sec-pad: 72px; } }
+@media (max-width: 639px) { :root { --sec-pad: 56px; } }
+main > :is(section, .section):not(.hero, .section--hero, [data-moment="pinned-chapters"].is-live, [data-moment="photo-chapters"]),
+main > [data-moment="pinned-chapters"]:not(.is-live),
+footer.closing {
+  height: auto; min-height: 0;
+  padding-top: var(--sec-pad); padding-bottom: var(--sec-pad);
+}
+/* a barra fixa do celular só cobre o fim da página: o respiro extra fica só no rodapé */
+footer.closing { padding-bottom: calc(var(--sec-pad) + var(--bar, 0px)); }
+main > :is(section, .section):not(.hero, .section--hero, [data-moment="pinned-chapters"].is-live, [data-moment="photo-chapters"]) > :is(.wrap, .container),
+footer.closing > .wrap { height: auto; min-height: 0; flex: none; }
+/* o bloco que antes ocupava o resto da tela (.fill) passa a ter a altura do que contém */
+main > :is(section, .section) > .wrap > .fill, main > :is(section, .section) > .wrap.fill { flex: none; min-height: 0; }
+/* duas telas como dois grupos (.g2): o espaço entre os grupos deixa de ser uma tela */
+main > :is(section, .section).g2 > :is(.wrap, .container) { grid-template-rows: auto auto; row-gap: var(--s-9); }
+/* a seção de texto que segue um topo de página já tem o próprio respiro */
+main > .section.section--article, main > .section.section--list { padding-top: var(--sec-pad); padding-bottom: var(--sec-pad); }
+.article > :first-child { margin-top: 0; }
+/* os capítulos fixos da Home ao vivo: a seção é um bloco (não uma coluna flex), para o palco ter uma
+   tela de altura e ficar fixo enquanto os passos abrem; esticado, ele deixava uma tela em branco */
+main > [data-moment="pinned-chapters"].is-live { display: block; min-height: 0; height: calc((var(--mo-hold) + 1) * 100vh); height: calc((var(--mo-hold) + 1) * 100svh); }
+main > [data-moment="pinned-chapters"].is-live > .mo-pc__grid { flex: none; }
