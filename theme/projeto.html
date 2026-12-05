@@ -2,9 +2,10 @@
 {#- Página de um projeto (docs/projects/*.md e docs/en/projects/*.md): com quem é a parceria, desde quando e para quê.
     Campos: title; description (resumo da Home e meta da página); lead (abertura da página, cai em description);
     periodo e periodo_nota; parceiros (lista de {nome, papel, href}; href começando com / é página do site);
-    objetivo; link e link_text (site do projeto); image, ou text_logo quando o projeto não tem logo em imagem. O corpo em markdown entra depois da ficha. -#}
+    objetivo; link e link_text (site do projeto; começando com / é página do site); image e image_alt, ou text_logo quando o projeto não tem logo em imagem. O corpo em markdown entra depois da ficha. -#}
 {%- set m = page.meta -%}
 {%- set nome = m.title | default(page.title) -%}
+{%- set site_href = (base_url ~ m.link) if (m.link and m.link.startswith('/')) else m.link -%}
 {%- set site_label = m.link_text | default(('Visit the ' ~ nome ~ ' site') if en else ('Acessar o site do ' ~ nome)) -%}
 
 {% block page_title %}{{ nome }} · {{ 'Lab Livre projects' if en else 'Projetos do Lab Livre' }}{% endblock %}
@@ -18,14 +19,14 @@
         <h1 id="hero-h">{{ nome }}</h1>
         {% if m.lead or m.description %}<p class="hero__lead">{{ m.lead | default(m.description) }}</p>{% endif %}
         <div class="btn-row">
-          {% if m.link %}<a class="btn btn--primary" href="{{ m.link }}" rel="noopener">{{ site_label }}<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>{% endif %}
+          {% if m.link %}<a class="btn btn--primary" href="{{ site_href }}"{% if not m.link.startswith('/') %} rel="noopener"{% endif %}>{{ site_label }}<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>{% endif %}
           <a class="btn btn--secondary" href="{{ home }}#projetos">{{ 'See all projects' if en else 'Ver todos os projetos' }}</a>
         </div>
       </div>
       {% if m.image or m.text_logo %}
       <figure class="partner-logo span-4 start-9">
         {%- if m.text_logo %}<span class="partner-logo__wordmark">{{ m.text_logo }}</span>
-        {%- else %}<img src="{{ base_url }}/{{ m.image }}" alt="{{ ('Logo of ' if en else 'Logo do ') ~ nome }}" fetchpriority="high">{% endif -%}
+        {%- else %}<img src="{{ base_url }}/{{ m.image }}" alt="{{ m.image_alt | default(('Logo of ' if en else 'Logo do ') ~ nome) }}" fetchpriority="high">{% endif -%}
       </figure>
       {% endif %}
     </div></div>

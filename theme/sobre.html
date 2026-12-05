@@ -37,7 +37,7 @@
   {'grupo': 'Sociedade civil', 'group': 'Civil society', 'itens': [
     {'nome': 'Instituto Cidade Democrática', 'url': 'https://cidadedemocratica.org.br/', 'logo': 'cidadedemocratica.png'},
     {'nome': 'Brisa', 'url': 'https://brisabr.com.br/', 'logo': 'brisa.png'},
-    {'nome': 'Instituto Eldorado', 'url': 'https://eldorado.org.br/', 'logo': 'eldorado.png'},
+    {'nome': 'Instituto Eldorado', 'url': 'https://eldorado.org.br/', 'logo': 'eldorado.png', 'projeto': 'residencia-ia'},
     {'nome': 'Sleeping Giants Brasil', 'url': 'https://sleepinggiantsbrasil.com/', 'logo': 'sleepinggiants.png', 'pagina': 'sleeping-giants-brasil'}]},
   {'grupo': 'Setor privado', 'group': 'Private sector', 'itens': [
     {'nome': 'Bosch', 'url': 'https://www.bosch.com.br/', 'logo': 'bosch.png'},
@@ -222,8 +222,8 @@
           <ul>
             {% for p in g.itens %}{% set _nome = (p.name or p.nome) if en else p.nome %}<li>
               {%- set _pag = (p.pagina_en or p.pagina) if en else p.pagina -%}
-              {%- set _href = (base_url ~ ('/en/partners/' if en else '/parceiros/') ~ _pag ~ '/') if _pag else p.url -%}
-              {%- if _href %}<a href="{{ _href }}"{% if not _pag %} rel="noopener"{% endif %}{% if p.logo %} aria-label="{{ _nome }}"{% endif %}>{% endif -%}
+              {%- set _href = (base_url ~ ('/en/projects/' if en else '/projects/') ~ p.projeto ~ '/') if p.projeto else ((base_url ~ ('/en/partners/' if en else '/parceiros/') ~ _pag ~ '/') if _pag else p.url) -%}
+              {%- if _href %}<a href="{{ _href }}"{% if not (_pag or p.projeto) %} rel="noopener"{% endif %}{% if p.logo %} aria-label="{{ _nome }}"{% endif %}>{% endif -%}
               {%- if p.logo %}<img src="{{ base_url }}/assets/img/parceiros/{{ p.logo }}" alt="{{ _nome }}" loading="lazy">{% else %}<span class="partners__name">{% if p.completo %}<abbr title="{{ (p.full or p.completo) if en else p.completo }}">{{ _nome }}</abbr>{% else %}{{ _nome }}{% endif %}</span>{% endif -%}
               {%- if _href %}</a>{% endif %}</li>{% endfor %}
           </ul>
