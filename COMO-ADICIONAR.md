@@ -471,6 +471,7 @@ O site é bilíngue: a versão em português vive em `docs/` e a versão em ingl
 | `/` (`docs/index.md`) | `/en/` (`docs/en/index.md`) |
 | `/sobre/` | `/en/about/` |
 | `/ResidenciaIA/` | `/en/ai-residency/` |
+| `/metodo/` | `/en/method/` |
 | `docs/publications/` | `docs/en/publications/` |
 | `docs/projects/` | `docs/en/projects/` |
 | `docs/capacitacao/` | `docs/en/training/` |
@@ -487,3 +488,4 @@ O site é bilíngue: a versão em português vive em `docs/` e a versão em ingl
 7. Projetos, linhas de pesquisa e programas aceitam `summary` (uma linha curta) também em inglês; a Home usa o `summary` quando existe.
 8. **Parceiros.** A lista de parceiros do Sobre fica no começo de `theme/sobre.html` (`parceiros`, por grupo). Cada parceiro tem `nome` (e `name` em inglês, se mudar), `url` e `logo` (arquivo em `theme/assets/img/parceiros/`). Sem `logo`, aparece o nome em texto; se o nome for uma sigla, `completo`/`full` vira a dica com o nome por extenso.
 9. **Página de um parceiro** (a natureza da parceria): crie `docs/parceiros/<slug>.md` e `docs/en/partners/<slug>.md` com `template: parceiro.html`, `title`, `grupo`, `logo`, `site`, `description` (uma frase sobre a parceria) e `translation:` apontando para a outra versão; o texto vem no corpo, em Markdown. Depois ponha `'pagina': '<slug>'` no parceiro em `theme/sobre.html` (e `'pagina_en'` se o slug em inglês for outro): o logo passa a levar para a página em vez do site externo. Exemplo: `docs/parceiros/sleeping-giants-brasil.md`. Um grupo inteiro pode ter uma página só, com `kicker:` no lugar de `grupo:` (ex.: `docs/parceiros/startups.md` e `docs/parceiros/universidades.md`).
+10. **Página Método** (`/metodo/` e `/en/method/`, template `theme/metodo.html`). Conta como o laboratório trabalha a partir do artigo *Developing Professional SE Competencies in an Open Source Research Lab*. Os textos ficam no template, nas duas línguas; os dados dos gráficos (time por área, tamanho dos PRs, refatoração, arquivos por mês e os dois mapas de calor) ficam em listas no começo do arquivo. As ilustrações estão em `theme/assets/img/metodo/` e não têm texto dentro, por isso servem às duas versões. Os quatro mapas conceituais (figuras 8 a 11 do artigo) são gerados por `scripts/mapas_metodo.py`: para mudar um rótulo ou a posição de uma caixa, edite o script e rode `python3 scripts/mapas_metodo.py`, que reescreve os arquivos em `theme/partials/metodo/` (o desenho e a versão em texto de cada mapa, em PT e EN).

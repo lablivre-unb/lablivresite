@@ -56,12 +56,14 @@
     <nav class="nav__links" aria-label="{{ 'Main' if en else 'Principal' }}">
       {% if en %}
       <div class="nav__item"><a class="nav__link" href="{{ home }}#projetos">Projects</a></div>
+      <div class="nav__item"><a class="nav__link" href="{{ base_url }}/en/method/"{% if url.startswith('en/method') %} aria-current="page"{% endif %}>Method</a></div>
       <div class="nav__item"><a class="nav__link" href="{{ home }}#publicacoes">Publications</a></div>
       <div class="nav__item"><a class="nav__link" href="{{ base_url }}/en/research/"{% if url.startswith('en/research') %} aria-current="page"{% endif %}>Research</a></div>
       <div class="nav__item"><a class="nav__link" href="{{ base_url }}/en/ai-residency/"{% if url.startswith('en/ai-residency') %} aria-current="page"{% endif %}>Residency</a></div>
       <div class="nav__item"><a class="nav__link" href="{{ base_url }}/en/about/"{% if url.startswith('en/about') %} aria-current="page"{% endif %}>About</a></div>
       {% else %}
       <div class="nav__item"><a class="nav__link" href="{{ home }}#projetos">Projetos</a></div>
+      <div class="nav__item"><a class="nav__link" href="{{ base_url }}/metodo/"{% if url.startswith('metodo') %} aria-current="page"{% endif %}>Método</a></div>
       <div class="nav__item"><a class="nav__link" href="{{ home }}#publicacoes">Publicações</a></div>
       <div class="nav__item"><a class="nav__link" href="{{ base_url }}/pesquisas/"{% if url.startswith('pesquisas') %} aria-current="page"{% endif %}>Pesquisas</a></div>
       <div class="nav__item"><a class="nav__link" href="{{ base_url }}/ResidenciaIA/"{% if url.startswith('ResidenciaIA') %} aria-current="page"{% endif %}>Residência</a></div>
@@ -120,7 +122,7 @@
         <div class="span-2 footer__col"><h3>Training</h3><ul>
           <li><a href="{{ base_url }}/en/ai-residency/">AI Residency</a></li>
           <li><a href="{{ home }}#formacao">Programs</a></li>
-          <li><a href="{{ home }}#metodo">How we work</a></li>
+          <li><a href="{{ base_url }}/en/method/">How we work</a></li>
         </ul></div>
         {% else %}
         <div class="span-2 footer__col"><h3>Laboratório</h3><ul>
@@ -136,7 +138,7 @@
         <div class="span-2 footer__col"><h3>Formação</h3><ul>
           <li><a href="{{ base_url }}/ResidenciaIA/">Residência em IA</a></li>
           <li><a href="{{ home }}#formacao">Programas</a></li>
-          <li><a href="{{ home }}#metodo">Como trabalhamos</a></li>
+          <li><a href="{{ base_url }}/metodo/">Como trabalhamos</a></li>
         </ul></div>
         {% endif %}
         <div class="span-2 footer__col"><h3>{{ 'Follow us' if en else 'Redes' }}</h3><ul>
