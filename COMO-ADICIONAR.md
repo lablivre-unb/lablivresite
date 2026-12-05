@@ -51,6 +51,26 @@ text_logo: "Nome"                    # Opcional: se não tiver imagem, mostra te
 | `financing` | Não | Fonte de financiamento | Linha 37: `{{ proj.financing }}` |
 | `partner` | Não | Nome do parceiro | Linha 42: `{{ proj.partner }}` |
 
+### Página do projeto (período, parceiros e objetivo)
+
+Cada projeto tem uma página própria, aberta pelo nome e pelo "Saiba mais" na lista da Home. Para isso, o arquivo usa `template: projeto.html` e preenche a ficha da parceria:
+
+```yaml
+template: projeto.html
+translation: /en/projects/nome-do-projeto/   # na versão em inglês: /projects/nome-do-projeto/
+lead: "Abertura da página, de 15 a 30 palavras, com um fato concreto."
+link_text: "Acessar a plataforma"            # Opcional: texto do botão para o site do projeto
+periodo: "Desde 2024"
+periodo_nota: "Instrumento da parceria (TED, edital, acordo) e o que mudou depois."
+parceiros:
+  - nome: "Nome do parceiro"
+    papel: "Financiador. O que o parceiro faz no projeto."
+    href: "/parceiros/sleeping-giants-brasil/"   # Opcional: só se o parceiro tiver página própria ou site
+objetivo: "Para que serve a parceria, numa frase."
+```
+
+O texto em markdown depois do front matter aparece abaixo da ficha (o que o projeto entrega, resultados, pesquisas). Faça a mesma página em `docs/en/projects/`, com `lang: en`.
+
 ### Exemplo completo:
 
 ```yaml
