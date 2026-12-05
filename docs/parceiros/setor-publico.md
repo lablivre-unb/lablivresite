@@ -22,7 +22,7 @@ Plataforma de participação social do Governo Federal, desenvolvida em software
 
 Plataforma de eficiência energética que usa inteligência artificial e análise de dados para otimizar contratos de energia e reduzir custos em instituições públicas. [Site do MEPA](https://mepaenergia.org/)
 
-### Gov Hub, financiado pelo Ipea e pelo Ministério da Igualdade Racial
+### Gov Hub, com o Ipea e quatro ministérios
 
 Plataforma de dados que integra os sistemas estruturantes do Governo Federal e os transforma em informação estratégica, para uma gestão pública baseada em dados. [Site do Gov Hub](https://gov-hub.io/)
 

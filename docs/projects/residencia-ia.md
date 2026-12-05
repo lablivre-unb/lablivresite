@@ -22,6 +22,10 @@ parceiros:
     papel: "Apoia o projeto, com recursos da Lei nº 8.248, de 23 de outubro de 1991."
   - nome: "Softex"
     papel: "Coordena o PPI-SOFTEX, programa em que o projeto se insere."
+financiamento:
+  - tipo: "Acordo de Cooperação Técnica"
+    sigla: "ACT"
+    detalhe: "Entre a UnB e o Instituto Eldorado, no projeto TIC em Trilhas, que tem recursos do MCTI pela Lei nº 8.248/1991, no âmbito do PPI-SOFTEX."
 objetivo: "Formar pessoas em inteligência artificial, machine learning e análise de dados, em projetos reais e com mentoria. O projeto está alinhado ao item 21 do Eixo 2 do Plano Brasileiro de Inteligência Artificial (PBIA)."
 ---
 

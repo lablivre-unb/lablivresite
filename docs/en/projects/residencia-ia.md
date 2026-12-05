@@ -23,6 +23,10 @@ parceiros:
     papel: "Supports the project, with funds from Law no. 8,248 of 23 October 1991."
   - nome: "Softex"
     papel: "Coordinates PPI-SOFTEX, the programme the project is part of."
+financiamento:
+  - tipo: "Technical Cooperation Agreement"
+    sigla: "ACT"
+    detalhe: "Between UnB and Instituto Eldorado, in the TIC em Trilhas project, which is funded by MCTI through Law no. 8,248/1991, under PPI-SOFTEX."
 objetivo: "To train people in artificial intelligence, machine learning and data analysis, on real projects and with mentoring. The project is aligned with item 21 of Axis 2 of the Brazilian Artificial Intelligence Plan (PBIA)."
 ---
 

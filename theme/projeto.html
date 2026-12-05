@@ -2,6 +2,7 @@
 {#- Página de um projeto (docs/projects/*.md e docs/en/projects/*.md): com quem é a parceria, desde quando e para quê.
     Campos: title; description (resumo da Home e meta da página); lead (abertura da página, cai em description);
     periodo e periodo_nota; parceiros (lista de {nome, papel, href}; href começando com / é página do site);
+    financiamento (lista de {tipo, sigla, detalhe}: TED, ACT, termo de outorga... a sigla vira etiqueta na Home);
     objetivo; link e link_text (site do projeto; começando com / é página do site); image e image_alt, ou text_logo quando o projeto não tem logo em imagem. O corpo em markdown entra depois da ficha. -#}
 {%- set m = page.meta -%}
 {%- set nome = m.title | default(page.title) -%}
@@ -44,6 +45,13 @@
           {% for p in m.parceiros %}
           {%- set _href = (base_url ~ p.href) if (p.href and p.href.startswith('/')) else p.href -%}
           <li>{% if _href %}<a href="{{ _href }}"{% if not p.href.startswith('/') %} rel="noopener"{% endif %}>{{ p.nome }}</a>{% else %}<strong>{{ p.nome }}</strong>{% endif %}{% if p.papel %}<span>{{ p.papel }}</span>{% endif %}</li>
+          {% endfor %}
+        </ul></dd></div>
+        {% endif %}
+        {% if m.financiamento %}
+        <div><dt>{{ 'Funding' if en else 'Financiamento' }}</dt><dd><ul>
+          {% for f in m.financiamento %}
+          <li><strong>{{ f.tipo }}{% if f.sigla and f.sigla not in f.tipo %} ({{ f.sigla }}){% endif %}</strong>{% if f.detalhe %}<span>{{ f.detalhe }}</span>{% endif %}</li>
           {% endfor %}
         </ul></dd></div>
         {% endif %}

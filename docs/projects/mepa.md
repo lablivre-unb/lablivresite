@@ -18,6 +18,14 @@ parceiros:
     papel: "Financiadora."
   - nome: "CEB"
     papel: "Financiadora."
+financiamento:
+  - tipo: "Termo de Execução Descentralizada"
+    sigla: "TED"
+    detalhe: "Com o Ministério da Educação (MEC)."
+  - tipo: "Termo de outorga"
+    detalhe: "Com a FAP-DF, por edital."
+  - tipo: "Convênio"
+    detalhe: "Com a CEB."
 objetivo: "Ajudar as universidades federais a entender e controlar o gasto com energia elétrica, que pesa no orçamento delas, com dados, inteligência artificial e software livre."
 ---
 

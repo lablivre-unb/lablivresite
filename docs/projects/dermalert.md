@@ -12,6 +12,9 @@ lead: "Sistema que ajuda as equipes de atenção primária na triagem de pacient
 parceiros:
   - nome: "Fundação de Apoio à Pesquisa do Distrito Federal (FAP-DF)"
     papel: "Financiadora."
+financiamento:
+  - tipo: "Termo de outorga"
+    detalhe: "Com a FAP-DF, por edital."
 objetivo: "Melhorar o atendimento primário com tecnologia: identificar cedo os pacientes com suspeita de câncer de pele e encaminhá-los ao atendimento adequado, tornando o diagnóstico mais acessível."
 ---
 

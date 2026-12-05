@@ -13,6 +13,10 @@ lead: "A system that helps primary care teams screen patients with suspected ski
 parceiros:
   - nome: "Federal District Research Support Foundation (FAP-DF)"
     papel: "Funder."
+financiamento:
+  - tipo: "Grant agreement (termo de outorga)"
+    sigla: "Grant"
+    detalhe: "With FAP-DF, through a call for proposals."
 objetivo: "To improve primary care with technology: identify patients with suspected skin cancer early and refer them to the right care, making diagnosis more accessible."
 ---
 

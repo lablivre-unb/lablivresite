@@ -23,7 +23,7 @@ The Federal Government's social participation platform, built as free software b
 
 An energy efficiency platform that uses artificial intelligence and data analysis to optimize energy contracts and reduce costs in public institutions. [MEPA's site](https://mepaenergia.org/)
 
-### Gov Hub, funded by Ipea and the Ministry of Racial Equality
+### Gov Hub, with Ipea and four ministries
 
 A data platform that integrates the Federal Government's core systems and turns them into strategic information, for data-driven public management. [Gov Hub's site](https://gov-hub.io/)
 

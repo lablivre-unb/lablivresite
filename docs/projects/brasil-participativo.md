@@ -5,6 +5,7 @@ image: "assets/img/bp-logo.png"
 link: "https://brasilparticipativo.lablivre.rocks/"
 link_text: "Acessar a plataforma"
 order: 1
+financing: "Secretaria-Geral da Presidência"
 translation: /en/projects/brasil-participativo/
 description: "O Brasil Participativo é reconhecido como a maior experiência de participação social digital do Poder Executivo, reunindo mais de 1,5 milhão de cidadãos cadastrados. Desenvolvida em software livre pela Secretaria Nacional de Participação Social, em parceria com o LabLivre."
 summary: "Plataforma de participação social do Governo Federal, com mais de 1,5 milhão de pessoas cadastradas."
@@ -14,6 +15,10 @@ periodo_nota: "Pelo Termo de Execução Descentralizada nº 01/2023, firmado ent
 parceiros:
   - nome: "Secretaria Nacional de Participação Social, da Secretaria-Geral da Presidência da República"
     papel: "Traz o desafio e financia o projeto."
+financiamento:
+  - tipo: "Termo de Execução Descentralizada"
+    sigla: "TED"
+    detalhe: "TED nº 01/2023, com a Secretaria-Geral da Presidência da República."
 objetivo: "Pesquisar e aplicar métodos de desenvolvimento de software livre, medir a qualidade do software e cuidar do conteúdo das plataformas digitais, para que a Secretaria Nacional de Participação Social crie e mantenha soluções de participação digital."
 ---
 

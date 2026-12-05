@@ -18,9 +18,13 @@ parceiros:
   - nome: "Sleeping Giants Brasil"
     papel: "Research partner on tackling disinformation."
     href: "/en/partners/sleeping-giants-brasil/"
-  - nome: "UnB Call DEX/DEG/DPG/DPI no. 01/2025"
-    papel: "Funded the scholarships of the students in the research."
-    href: "https://enfrentamentoadesinformacao.unb.br/editais/"
+financiamento:
+  - tipo: "UnB call for proposals"
+    sigla: "Call"
+    detalhe: "Call DEX/DEG/DPG/DPI no. 01/2025, with scholarships for the students in the research."
+  - tipo: "Technical Cooperation Agreement"
+    sigla: "ACT"
+    detalhe: "With Sleeping Giants Brasil, with no transfer of funds between the institutions."
 objetivo: "To identify disinformation in news articles with precision and transparency, strengthening Brazil's trustworthy information ecosystem."
 ---
 

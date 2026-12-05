@@ -19,6 +19,16 @@ parceiros:
     papel: "Funder."
   - nome: "CEB"
     papel: "Funder."
+financiamento:
+  - tipo: "Decentralized Execution Agreement"
+    sigla: "TED"
+    detalhe: "With the Ministry of Education (MEC)."
+  - tipo: "Grant agreement (termo de outorga)"
+    sigla: "Grant"
+    detalhe: "With FAP-DF, through a call for proposals."
+  - tipo: "Agreement (convênio)"
+    sigla: "Agreement"
+    detalhe: "With CEB."
 objetivo: "To help federal universities understand and control their electricity spending, a heavy item in their budgets, with data, artificial intelligence and free software."
 ---
 

@@ -4,7 +4,7 @@ template: projeto.html
 image: "assets/img/govhub-logo.png"
 link: "https://gov-hub.io/"
 order: 3
-financing: "IPEA, Ministry of Racial Equality (MIR)"
+financing: "Ipea, MIR, MCid, MinC and MGI"
 lang: en
 translation: /projects/govhub/
 description: "A data platform for integrating the structuring systems of the Federal Government, turning them into strategic information for data-driven public management."
@@ -18,11 +18,15 @@ parceiros:
   - nome: "Ministry of Racial Equality (MIR)"
     papel: "Funder. A project to monitor policies for Black people and for quilombola and traditional communities."
   - nome: "Ministry of Cities"
-    papel: "A project to monitor the Minha Casa, Minha Vida housing programme and the use of industrialized construction."
+    papel: "Funder. A project to monitor the Minha Casa, Minha Vida housing programme and the use of industrialized construction."
   - nome: "Ministry of Culture"
-    papel: "A project to monitor the targets of the new National Culture Plan."
+    papel: "Funder. A project to monitor the targets of the new National Culture Plan."
   - nome: "Ministry of Management and Innovation in Public Services (MGI)"
-    papel: "A project to organize data on federal government procurement."
+    papel: "Funder. A project to organize data on federal government procurement."
+financiamento:
+  - tipo: "Decentralized Execution Agreement"
+    sigla: "TED"
+    detalhe: "One agreement with each body: Ipea, the Ministry of Racial Equality, the Ministry of Cities, the Ministry of Culture and MGI."
 objetivo: "To integrate and qualify data from the Federal Government's core systems, such as TransfereGov, Siape, Siafi, ComprasGov and Siorg, to strengthen public management and transparency."
 ---
 

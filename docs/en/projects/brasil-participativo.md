@@ -5,6 +5,7 @@ image: "assets/img/bp-logo.png"
 link: "https://brasilparticipativo.lablivre.rocks/"
 link_text: "Open the platform"
 order: 1
+financing: "General Secretariat of the Presidency"
 lang: en
 translation: /projects/brasil-participativo/
 description: "Brasil Participativo is recognized as the largest digital social participation experience of Brazil's Executive Branch, gathering more than 1.5 million registered citizens. Built with free software by the National Secretariat for Social Participation, in partnership with LabLivre."
@@ -15,6 +16,10 @@ periodo_nota: "Under Decentralized Execution Agreement (TED) no. 01/2023, signed
 parceiros:
   - nome: "National Secretariat for Social Participation, of the General Secretariat of the Presidency"
     papel: "Brings the challenge and funds the project."
+financiamento:
+  - tipo: "Decentralized Execution Agreement"
+    sigla: "TED"
+    detalhe: "TED no. 01/2023, with the General Secretariat of the Presidency of the Republic."
 objetivo: "To research and apply free software development methods, measure software quality and look after the content of digital platforms, so that the National Secretariat for Social Participation can build and maintain digital participation tools."
 ---
 
