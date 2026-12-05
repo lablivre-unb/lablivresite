@@ -12,7 +12,7 @@
 {% block page_description %}{{ m.description | default('Lab Livre partner.' if en else 'Parceiro do Lab Livre, laboratório de software livre da UnB.') }}{% endblock %}
 
 {% block content %}
-  <section class="hero hero--split hero--pub" data-enter aria-labelledby="hero-h">
+  <section class="hero hero--split hero--pub hero--fit" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-7">
         <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>{% if m.kicker %}{{ m.kicker }}{% else %}{{ 'Partner' if en else 'Parceiro' }}{% if m.grupo %} · {{ m.grupo }}{% endif %}{% endif %}</p>

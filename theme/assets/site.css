@@ -158,6 +158,13 @@
   main > .hero.hero--pub { height: auto; min-height: 100vh; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr; grid-auto-rows: auto; }
   main > .hero.hero--pub > .wrap { height: auto; }
 }
+/* páginas de projeto e de parceiro: o topo tem a altura do que mostra (título, texto e logo), e a ficha
+   da parceria vem logo abaixo, sem uma tela cheia de espaço em branco entre os dois */
+main > .hero.hero--fit { height: auto; min-height: 0; display: block; padding-bottom: var(--s-8); }
+main > .hero.hero--fit > .wrap { height: auto; row-gap: 0; }
+main > .hero.hero--fit + .section--article { padding-top: var(--s-7); }
+main > .hero.hero--fit + .section--article .article > :first-child { margin-top: 0; }
+@media (max-width: 639px) { main > .hero.hero--fit { padding-bottom: var(--s-6); } main > .hero.hero--fit + .section--article { padding-top: var(--s-6); } }
 
 /* --------------------------------------------------- página de publicação e listas que crescem
    Exceção à regra de uma ou duas telas por seção: o texto de um artigo e a lista de pesquisas têm o
